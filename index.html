@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<title>Gute Aura</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Das Gegengewicht zu den schlechten Nachrichten: gute, geprüfte Meldungen aus der Schweiz und der Welt.">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1026);--ink:light-dark(#2b1238,#fbeef0);
+--s1:light-dark(#ff9f93,#2c1a4a);--s2:light-dark(#ffe19a,#a34a6b);--sun:light-dark(#fff6d2,#ffe9c2);
+--m1:light-dark(#e98d94,#5b2f63);--m2:light-dark(#a9628a,#43265a);--g1:light-dark(#2f8f5b,#1f6446);--g2:light-dark(#1d6b45,#134632);--g3:#0f3f2b;
+--stone:light-dark(#f3ddd0,#9c8093);--stone2:light-dark(#cfa9a5,#6d5470);--road:#3b2b4a;--animal:#3a1a1c;
+--sea:light-dark(#0c7f8c,#0b4c5a);--sand:light-dark(#ffd98f,#d9a862);--pink:light-dark(#ffd3dc,#4a1f45);--hot:light-dark(#c21f4e,#ff9db4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo,.big{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);max-width:17ch}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,76px)}
+header.top{background:linear-gradient(var(--s1),var(--s2))}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;padding-block:14px}
+.logo{font-size:27px;margin-right:auto;font-weight:700}
+.logo small{display:block;font:600 15px/1.3 Figtree,system-ui,sans-serif;margin-top:4px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline}
+.lead{padding-top:clamp(18px,3vw,38px)}.lead p{font-size:19px;margin:14px 0 0;max-width:52ch}
+.meta{font-size:15px;font-weight:600;margin:0 0 10px!important}
+.art{display:block;width:100%;height:clamp(270px,42vw,520px)}
+.green{background:var(--g3);color:#f3fbf1}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.why{font:600 clamp(22px,2.6vw,28px)/1.25 Gabarito,Figtree,sans-serif;max-width:24ch}
+.note{font-size:15px}.src{font-size:15px}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:10px 20px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}
+button:hover{background:#ffffff2e}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pink{background:var(--pink)}.sea{background:var(--sea);color:#f4ffff}
+.big{font-size:clamp(56px,10vw,112px);font-weight:700;color:var(--hot)}
+ol{list-style:none;margin:22px 0 0;padding:0}ol li{padding:14px 0;border-top:2px solid var(--hot)}ol b{display:block}
+.beach{display:block;width:100%;height:clamp(150px,22vw,260px);background:var(--sea)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:26px 32px;margin-top:30px}.rules p{margin:6px 0 0}
+footer{background:var(--g3);color:#f3fbf1;font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.lead p{font-size:17px}}
+</style></head><body>
+<header class="top" id="start"><div class="in">
+<nav aria-label="Hauptnavigation"><span class="logo">Gute Aura<small>Das Gegengewicht zu den schlechten Nachrichten</small></span><a href="#ki">KI und Gesundheit</a><a href="#natur">Natur</a><a href="#regeln">So prüfen wir</a></nav>
+<div class="lead"><p class="meta">Gute Nachricht des Tages, Dienstag, 29. Dezember 2026</p>
+<h1>Freie Bahn für Hirsch und Reh über die A9</h1>
+<p>Nach zwei Jahren Bauzeit steht im Waadtland eine neue Brücke, nur für Wildtiere.</p></div></div>
+<svg class="art" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zeichnung: Ein Hirsch, ein Reh und ein Wildschwein gehen im Morgenlicht über eine begrünte Brücke, unten fahren Autos durch">
+<defs><clipPath id="hole"><path d="M400 520C400 380 490 325 600 325S800 380 800 520Z"/></clipPath></defs>
+<circle cx="850" cy="165" r="62" fill="var(--sun)"/><circle cx="850" cy="165" r="105" fill="var(--sun)" opacity=".28"/>
+<path fill="var(--m1)" d="M0 260 130 130Q155 108 180 135L290 220 400 95Q425 70 450 100L600 235 740 150Q765 135 790 155L920 235 1040 105Q1065 82 1090 108L1200 205V520H0Z"/>
+<path fill="var(--m2)" d="M0 300Q140 190 300 250T620 260T930 240T1200 250V520H0Z"/>
+<path fill="var(--g1)" d="M0 290C200 290 380 222 600 222S1000 290 1200 290V520H0Z"/>
+<path fill="var(--g2)" d="M0 350C180 350 330 262 600 262S1020 350 1200 350V520H0Z"/>
+<path fill="var(--stone)" d="M366 520C366 355 470 291 600 291S834 355 834 520Z"/><path fill="var(--stone2)" d="M366 520C366 355 470 291 600 291L600 325C490 325 400 380 400 520Z"/>
+<g clip-path="url(#hole)"><path fill="var(--s2)" d="M380 300H820V520H380Z"/><path fill="var(--m1)" d="M380 420 480 385 580 415 690 378 820 420V520H380Z"/><path fill="var(--g1)" d="M380 430H820V520H380Z"/>
+<path fill="var(--road)" d="M575 430H625L800 520H400Z"/><path fill="#fff" d="M598 430H602L606 520H594Z"/></g>
+<g id="car"><path fill="#fff" d="M662 500V482Q664 474 672 473L680 457Q683 452 690 452H722Q729 452 732 457L740 473Q748 474 750 482V500Z"/><path fill="var(--road)" d="M680 473 687 460H725L732 473Z"/><path fill="#1c1226" d="M668 500H684V510H668ZM728 500H744V510H728Z"/><circle cx="674" cy="484" r="6" fill="#ffd44d"/><circle cx="738" cy="484" r="6" fill="#ffd44d"/></g>
+<g><path fill="#d8315b" d="M460 500V482Q462 474 470 473L478 457Q481 452 488 452H520Q527 452 530 457L538 473Q546 474 548 482V500Z"/><path fill="var(--road)" d="M478 473 485 460H523L530 473Z"/><path fill="#1c1226" d="M466 500H482V510H466ZM526 500H542V510H526Z"/><path fill="#ff9d9d" d="M465 480H480V488H465ZM528 480H543V488H528Z"/></g>
+<g id="trees"></g>
+<g fill="var(--animal)" stroke="var(--animal)" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(560 226)"><path stroke="none" d="M-46-58Q-50-72-32-74L18-76Q30-80 38-104L46-122Q52-130 62-126L80-114Q82-107 74-106L60-104Q58-78 44-54Q36-42 20-42L-28-42Q-42-44-46-58Z"/><path d="M-38-50-36-26-40 0M-26-48-24-24-26 0M22-48 22-24 20 0M34-52 36-26 40 0" fill="none" stroke-width="7"/><path d="M52-124Q38-140 40-164M43-144 28-152M40-156 54-168M58-126Q66-142 84-152M70-142 68-160M78-149 94-146" fill="none" stroke-width="5"/><path d="M48-122 34-126" stroke-width="7"/><path d="M-46-66-52-58" stroke-width="7"/></g>
+<g transform="translate(425 238) scale(.68)"><path stroke="none" d="M-46-58Q-50-72-32-74L18-76Q30-80 38-104L46-122Q52-130 62-126L80-114Q82-107 74-106L60-104Q58-78 44-54Q36-42 20-42L-28-42Q-42-44-46-58Z"/><path d="M-38-50-36-26-40 0M-26-48-24-24-26 0M22-48 22-24 20 0M34-52 36-26 40 0" fill="none" stroke-width="7"/><path d="M50-122 36-136M55-124 50-142" stroke-width="8"/></g>
+<g transform="translate(735 238)"><path stroke="none" d="M-36-20Q-36-42-8-44Q18-46 30-32L48-20Q50-14 44-13L28-12Q18-8 0-10L-26-10Q-36-12-36-20Z"/><path d="M-26-14V0M-16-14V0M10-14V0M20-14V0" stroke-width="6"/><path d="M20-38 22-48" stroke-width="6"/></g></g>
+</svg></header>
+<main>
+<article class="green band" id="bruecke"><div class="in two"><div>
+<p>Zwischen Villeneuve und Aigle fahren jeden Tag rund 60'000 Fahrzeuge über die Autobahn A9. Für Wildtiere war hier Schluss. Jetzt verbindet eine begrünte Brücke die Wälder der Voralpen wieder mit der Rhoneebene. Hirsche, Rehe und Wildschweine kommen so sicher auf die andere Seite.</p>
+<p>Der Bogen ist 45 Meter breit und 10 Meter hoch. Einfach war der Bau nicht: Er liegt in einem geschützten Moorgebiet, nahe an Hochspannungsleitungen. Gekostet hat er rund 15 Millionen Franken. Hecken, Steinhaufen und Holz geben auch kleinen Tieren Schutz. Seitliche Wände halten das Scheinwerferlicht fern.</p>
+<p class="note">Gut zu wissen: Ob die Tiere die Brücke annehmen, muss sich noch zeigen. Kameras schauen fünf Jahre lang hin. Die offizielle Einweihung ist Anfang 2027.</p></div>
+<div><p class="why">Warum das gut ist: Weniger Wildunfälle schützen Tiere und Menschen.</p>
+<p class="src">Quellen: <a href="https://sts-psa.ch/de/beitraege/weshalb-wildtierbruecken-sichere-wege-ueber-autobahnen-sind">Schweizer Tierschutz STS, 23.12.2026</a> und <a href="https://www.rts.ch/info/regions/vaud/2026/article/autoroute-a9-le-passage-a-faune-le-plus-complexe-de-suisse-est-pret-29440354.html">RTS, 7.12.2026 (französisch)</a></p>
+<button data-s="bruecke" type="button">Text und Link kopieren</button></div></div></article>
+
+<article class="pink band" id="ki"><div class="in two"><div><p class="meta">KI und Gesundheit, Kenia</p>
+<h2>Timothy kann wieder essen und sprechen</h2><br>
+<p>Eine seltene, gutartige Knochenkrankheit liess im Gesicht von Timothy Masika Nyongesa einen Tumor wachsen, am Schluss 2,1 Kilo schwer. Atmen, essen und reden wurden für den 20-Jährigen zur Qual. In einer elfstündigen Operation hat ihn ein Team am Kenyatta National Hospital in Nairobi davon befreit. Kurz vor Weihnachten durfte er heim.</p>
+<p>Geholfen hat dabei auch künstliche Intelligenz. Sie berechnete, wie sein Oberkiefer gesund aussehen müsste. Geplant, entschieden und operiert haben aber Menschen.</p>
+<p class="note">Gut zu wissen: Timothy ist noch nicht am Ziel. Vorerst trägt er eine Übergangsprothese, weitere Schritte sind geplant.</p>
+<p class="why">Warum das gut ist: Ein junger Mann bekommt seinen Alltag zurück.</p>
+<p class="src">Quellen: <a href="https://www.kbc.co.ke/the-tumour-had-affected-masikas-ability-to-breathe-eat-and-speak">KBC, 23.12.2026</a> und <a href="https://k24.digital/lifestyle/health-and-fitness/how-knh-surgeons-used-a-3d-printed-skull-and-ai-to-plan-an-11-hour-jaw-operation">K24, 17.12.2026 (beide englisch)</a></p>
+<button data-s="ki" type="button">Text und Link kopieren</button></div>
+<div><div class="big">11 h</div><p>dauerte die Operation. So lief die Planung:</p>
+<ol><li><b>Schädel ausdrucken</b>Aus dem CT entsteht ein Modell in Originalgrösse.</li><li><b>Kiefer berechnen</b>Die KI schätzt die gesunde Form anhand vieler anderer Menschen.</li><li><b>Von Hand verfeinern</b>Chirurgie und Technik passen die Form an und testen sie.</li></ol></div></div></article>
+
+<article class="sea" id="natur"><div class="in band"><div class="two"><div><p class="meta">Natur und Tiere, Australien</p>
+<h2>Sechs Millionen kleine Schildkröten mehr im Meer</h2><br>
+<p>Raine Island liegt weit im Norden des Great Barrier Reef. Rund 60'000 Suppenschildkröten legen hier pro Saison ihre Eier ab, mehr als an jedem anderen Ort der Welt. Seit 2014 hilft ein Projekt nach, damit mehr Junge überleben. Das Resultat: Geschätzt sechs Millionen zusätzliche Jungtiere haben das Meer erreicht.</p>
+<p>Die Helferinnen und Helfer formten über 40'000 Kubikmeter Sand um und verdoppelten so die geeignete Nistfläche. Schutzzäune verhinderten mehr als 1000 Todesfälle, 850 weitere Tiere wurden gerettet. Mit dabei sind auch die traditionellen Besitzer der Insel, die Wuthathi und Meriam.</p></div>
+<div><p class="why">Warum das gut ist: Geduldige Arbeit vor Ort wirkt.</p>
+<p class="note">Gut zu wissen: Die sechs Millionen sind eine Schätzung der zuständigen Behörde, keine Zählung.</p>
+<p class="src">Quellen: <a href="https://www2.gbrmpa.gov.au/news/six-million-more-green-turtle-hatchlings-reach-ocean">Reef Authority, 17.12.2026</a> und <a href="https://nit.com.au/21-12-2026/28132/six-million-more-turtle-hatchlings-reach-ocean-through-raine-island-project">National Indigenous Times, 21.12.2026 (beide englisch)</a></p>
+<button data-s="natur" type="button">Text und Link kopieren</button></div></div></div>
+<svg class="beach" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#fff" opacity=".85" d="M0 76Q150 30 300 70T600 66T900 72T1200 52V240H0Z"/><path fill="var(--sand)" d="M0 96Q150 50 300 90T600 86T900 92T1200 72V240H0Z"/>
+<defs><g id="t"><path d="M-14-13Q-34-28-38-10L-16-3ZM14-13Q34-28 38-10L16-3ZM-13 15-26 28-6 22ZM13 15 26 28 6 22Z" fill="#1f5d4a"/><circle cy="-27" r="9" fill="#1f5d4a"/><ellipse rx="19" ry="24" fill="#123f35"/><path d="M0-22V22M-17-7H17M-17 9H17" stroke="#5fae86" stroke-width="3"/></g></defs><g id="turtles"></g></svg></article>
+
+<section class="band" id="regeln"><div class="in"><h2>Warum es Gute Aura gibt</h2><p style="margin:14px 0 44px">Krieg, Mord, Hunger: Schlechte Nachrichten erreichen uns den ganzen Tag. Es passiert aber auch viel Gutes, man hört nur weniger davon. Hier bekommt es seinen Platz.</p><h2>So prüfen wir</h2><div class="rules">
+<div><h3>Echte Quellen</h3><p>Jede Meldung hat einen Link. Was wir nicht belegen können, bringen wir nicht.</p></div>
+<div><h3>Nichts schöner machen</h3><p>Bei Medizin schreiben wir nur «geheilt», wenn die Quelle das auch sagt.</p></div>
+<div><h3>Auch das Aber</h3><p>Ist etwas noch offen, steht es unter «Gut zu wissen».</p></div>
+<div><h3>Offen über KI</h3><p>Texte und Zeichnungen entstehen mit KI. Vor dem Veröffentlichen schaut ein Mensch drüber.</p></div></div></div></section>
+</main>
+<footer><div class="in" style="padding-block:32px"><p class="logo" style="margin-bottom:8px">Gute Aura</p><p>Archiv und Suche kommen noch.</p><a href="impressum.html">Impressum und Datenschutz</a> &nbsp; <a href="#start">Nach oben</a></div></footer>
+<script>{
+const q=s=>document.querySelector(s);
+q('#trees').innerHTML=[[60,318,1.2],[130,322,.9],[205,300,1.1],[285,282,.75],[930,296,.8],[1010,300,1.15],[1085,322,.95],[1155,316,1.25]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path fill="var(--animal)" d="M-5-12H5V14H-5Z"/><path fill="var(--g3)" d="M0-118 24-72H14L36-36H22L44 0H-44L-22-36H-36L-14-72H-24Z"/><path fill="var(--g1)" d="M0-118 24-72H14L36-36H22L44 0H14Z" opacity=".55"/></g>`).join('');
+q('#turtles').innerHTML=[[330,175,8],[440,130,-6],[520,195,4],[610,140,10],[690,190,-8],[790,135,3],[870,185,-4],[210,140,6],[1000,140,-10],[90,190,5],[1110,180,4],[600,46,0],[740,38,14]].map(([x,y,r])=>`<use href="#t" transform="translate(${x} ${y}) rotate(${r})"/>`).join('');
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',async()=>{
+const a=q('#'+b.dataset.s),t=(a.querySelector('h2')||q('h1')).textContent,l=a.querySelector('.src a').href,o='Text und Link kopieren';
+try{await navigator.clipboard.writeText(t+'\n'+a.querySelector('.why').textContent+'\n'+l);b.textContent='Kopiert'}catch{b.textContent='Kopieren ging nicht'}
+setTimeout(()=>b.textContent=o,2000)}));
+}</script></body></html>
