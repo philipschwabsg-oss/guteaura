@@ -53,3 +53,5 @@ img{max-width:100%}
 .hell{background:var(--pink)}.liste .meta span{font-weight:400}
 .eins{grid-template-columns:minmax(0,1fr)}@media(min-width:761px){.eins a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:36px;align-content:center}.eins img{grid-row:1/9;margin:0}.eins h2,.eins h3{font-size:30px}.eins a>:nth-child(2){align-self:end}}
 .tag .knopf{margin-bottom:30px}
+
+img.art{object-fit:cover;margin-top:22px}
