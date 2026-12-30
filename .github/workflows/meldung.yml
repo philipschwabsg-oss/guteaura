@@ -1,0 +1,48 @@
+name: Meldung hochladen
+on:
+  issues:
+    types: [opened, edited]
+  issue_comment:
+    types: [created]
+  schedule:
+    - cron: '17 3 * * *' # baut jede Nacht neu, damit die News-Sitemap aktuell bleibt
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+  pages: write
+concurrency:
+  group: webseite
+  cancel-in-progress: false
+jobs:
+  bauen:
+    # Nur der Besitzer des Repositorys kann etwas auslösen
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.actor == github.repository_owner && startsWith(github.event.issue.title, 'Meldung:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 -m pip install --quiet --break-system-packages pillow==11.3.0
+      - id: bau
+        env:
+          ANTWORT: /tmp/antwort.txt
+        run: python3 .github/bau/meldung.py
+      - id: hoch
+        if: steps.bau.outputs.ok == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Nichts geändert"; exit 0; fi
+          git -c user.name="Gute Aura" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Webseite neu gebaut"
+          git push origin HEAD:main
+          gh api -X POST "repos/$REPO/pages/builds"
+      - if: steps.bau.outputs.antwort == 'ja'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NR: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: gh issue comment "$NR" -R "$REPO" -F /tmp/antwort.txt

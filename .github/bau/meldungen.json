@@ -1,0 +1,156 @@
+{
+ "seite": {
+  "url": "https://guteaura.ch",
+  "name": "Gute Aura",
+  "ga4": "",
+  "google": "",
+  "bing": "",
+  "indexnow": "7c1e5a0b94d24f6f8a3be2d6915c07ab",
+  "profile": []
+ },
+ "meldungen": [
+  {
+   "id": "leucht",
+   "slug": "gluehwuermchen-ostschweiz",
+   "farbe": "green",
+   "zeit": "2026-12-30T19:58:45+01:00",
+   "stand": "November 2026",
+   "bild": "gluehwuermchen.svg",
+   "region": "Ostschweiz",
+   "rubrik": "Natur und Tiere",
+   "ort": "Ostschweiz",
+   "titel": "2465 kleine Lichter in der Nacht",
+   "seo": "Glühwürmchen in der Ostschweiz: 2465 kleine Lichter",
+   "beschreibung": "Über 100 Freiwillige suchten Glühwürmchen in der Ostschweiz und fanden 2465 Tiere in 81 Gebieten. Wo sie leben und was ihnen hilft.",
+   "vorspann": "Über 100 Freiwillige haben in der Ostschweiz Glühwürmchen gesucht. Fündig wurden sie sogar in der Stadt St. Gallen.",
+   "alt": "Zeichnung: Ein Glühwürmchen leuchtet an einem Grashalm, dahinter glimmen viele kleine Lichter in einer Wiese bei Vollmond",
+   "keyword": "Glühwürmchen Ostschweiz",
+   "nebenkeywords": [
+    "Leuchtkäfer Schweiz",
+    "Galgentobel",
+    "WWF Walter Zoo"
+   ],
+   "teaser": "Über 100 Freiwillige zogen nachts los und suchten Glühwürmchen. Fündig wurden sie auch dort, wo es zwei von ihnen nie gedacht hätten: in der Stadt.",
+   "mehr": "Wo die Glühwürmchen leuchten"
+  },
+  {
+   "id": "biber",
+   "slug": "biber-moor-gampen-thurgau",
+   "farbe": "sea",
+   "zeit": "2026-12-30T19:53:45+01:00",
+   "stand": "August 2026",
+   "bild": "biber.svg",
+   "region": "Ostschweiz",
+   "rubrik": "Natur und Tiere",
+   "ort": "Berg, Thurgau",
+   "titel": "Der Biber baut am Moor mit",
+   "seo": "Biber hilft im Thurgau: Das Moor im Gampen lebt wieder",
+   "beschreibung": "Im Gampen bei Berg TG bekommt ein Moor sein Wasser zurück. Ein Biber half mit, jetzt ist es mehr als doppelt so gross und der Laubfrosch ist da.",
+   "vorspann": "Der Kanton Thurgau wollte ein altes Moor retten. Dann zog ein Biber ein und half gleich mit.",
+   "alt": "Zeichnung: Ein Biber sitzt mit einem Ast auf seinem Damm im Moor, daneben ein Laubfrosch und eine Libelle",
+   "keyword": "Biber Thurgau Moor",
+   "nebenkeywords": [
+    "Gampen Berg TG",
+    "Laubfrosch Thurgau",
+    "Moor Wiedervernässung"
+   ],
+   "teaser": "Über 100 Jahre lang war dieses Moor im Thurgau trockengelegt. Dann kam das Wasser zurück, und mit ihm ein fleissiger Helfer.",
+   "mehr": "Was der Biber verändert hat"
+  },
+  {
+   "id": "joggen",
+   "slug": "blind-jogging-st-gallen",
+   "farbe": "pink",
+   "zeit": "2026-12-30T19:48:45+01:00",
+   "stand": "August 2026",
+   "bild": "joggen.svg",
+   "region": "Ostschweiz",
+   "rubrik": "Menschen",
+   "ort": "St. Gallen",
+   "titel": "Joggen, ohne den Weg zu sehen",
+   "seo": "Blind-Jogging St. Gallen: Joggen, ohne den Weg zu sehen",
+   "beschreibung": "Bei Blind-Jogging St. Gallen laufen sehende Guides mit blinden und sehbehinderten Menschen. Dafür gab es den Prix benevol 2026.",
+   "vorspann": "In St. Gallen laufen Freiwillige mit blinden und sehbehinderten Menschen. Dafür gab es einen Preis.",
+   "alt": "Zeichnung: Eine blinde Läuferin und ihr Guide joggen nebeneinander, verbunden mit einem Band",
+   "keyword": "Blind-Jogging St. Gallen",
+   "nebenkeywords": [
+    "Prix benevol 2026",
+    "Blindenguide",
+    "Freiwilligenarbeit Ostschweiz"
+   ],
+   "teaser": "Ein Band, zwei Menschen und viel Vertrauen: So kommen in St. Gallen auch Leute zum Laufen, die wenig oder nichts sehen.",
+   "mehr": "So läuft es sich zu zweit"
+  },
+  {
+   "id": "bruecke",
+   "slug": "wildtierbruecke-a9-waadt",
+   "farbe": "green",
+   "zeit": "2026-12-30T14:25:04+01:00",
+   "region": "Schweiz",
+   "rubrik": "Natur und Tiere",
+   "ort": "Waadt, Schweiz",
+   "titel": "Freie Bahn für Hirsch und Reh über die A9",
+   "seo": "Wildtierbrücke A9 im Waadtland: Freie Bahn für Hirsch und Reh",
+   "beschreibung": "Zwischen Villeneuve und Aigle steht eine neue Wildtierbrücke über die A9. So hilft sie Hirschen, Rehen und Wildschweinen, und das ist noch offen.",
+   "vorspann": "Nach zwei Jahren Bauzeit steht im Waadtland eine neue Brücke, nur für Wildtiere.",
+   "alt": "Zeichnung: Hirsch, Reh und Wildschwein auf einer begrünten Wildtierbrücke, darunter fahren Autos auf der Autobahn",
+   "keyword": "Wildtierbrücke A9",
+   "nebenkeywords": [
+    "Wildtierbrücke Schweiz",
+    "Wildtierpassage Waadt",
+    "Villeneuve Aigle"
+   ],
+   "teaser": "60'000 Fahrzeuge am Tag, und für Wildtiere war hier Schluss. Jetzt haben sie ihre eigene Brücke. Einfach war der Bau nicht.",
+   "mehr": "So kommen die Tiere hinüber",
+   "stand": "Dezember 2026",
+   "bild": "held.svg"
+  },
+  {
+   "id": "ki",
+   "slug": "timothy-operation-ki-kenia",
+   "farbe": "pink",
+   "zeit": "2026-12-30T14:25:04+01:00",
+   "region": "International",
+   "rubrik": "KI und Gesundheit",
+   "ort": "Nairobi, Kenia",
+   "titel": "Timothy kann wieder essen und sprechen",
+   "seo": "Timothy kann wieder essen und sprechen: Operation mit KI-Hilfe",
+   "beschreibung": "Elf Stunden dauerte die Operation in Nairobi. Künstliche Intelligenz half, den Oberkiefer von Timothy zu planen. Was gelang und was noch offen ist.",
+   "vorspann": "Ein Team in Nairobi hat einen 20-Jährigen von einem 2,1 Kilo schweren Tumor im Gesicht befreit.",
+   "alt": "Zeichnung: Ein 3D-Drucker stellt das Modell eines Oberkiefers her",
+   "keyword": "KI in der Medizin",
+   "nebenkeywords": [
+    "3D-Druck Kiefer",
+    "Operation mit KI",
+    "Kenyatta National Hospital"
+   ],
+   "teaser": "Atmen, essen, reden: Für den 20-Jährigen wurde das zur Qual. Dann operierte ihn ein Team in Nairobi elf Stunden lang.",
+   "mehr": "Wie künstliche Intelligenz dabei half",
+   "stand": "Dezember 2026",
+   "bild": "kiefer.svg"
+  },
+  {
+   "id": "natur",
+   "slug": "schildkroeten-raine-island",
+   "farbe": "sea",
+   "zeit": "2026-12-30T14:25:04+01:00",
+   "region": "International",
+   "rubrik": "Natur und Tiere",
+   "ort": "Raine Island, Australien",
+   "titel": "Sechs Millionen kleine Schildkröten mehr im Meer",
+   "seo": "Raine Island: Sechs Millionen kleine Schildkröten mehr im Meer",
+   "beschreibung": "Auf Raine Island im Great Barrier Reef erreichten geschätzt sechs Millionen zusätzliche junge Suppenschildkröten das Meer. So hat das Projekt geholfen.",
+   "vorspann": "Seit 2014 hilft ein Projekt am Great Barrier Reef, damit mehr junge Suppenschildkröten überleben.",
+   "alt": "Zeichnung: Junge Suppenschildkröten krabbeln bei Sonnenaufgang über den Strand ins Meer",
+   "keyword": "Suppenschildkröten Raine Island",
+   "nebenkeywords": [
+    "Great Barrier Reef gute Nachrichten",
+    "Schildkröten Schutz"
+   ],
+   "teaser": "Auf einer Insel im Great Barrier Reef schaffen es viel mehr junge Schildkröten ins Meer. Dahinter stecken Sand, Zäune und viel Geduld.",
+   "mehr": "So hat das Projekt geholfen",
+   "stand": "Dezember 2026",
+   "bild": "schildkroeten.svg"
+  }
+ ]
+}

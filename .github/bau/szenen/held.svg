@@ -1,0 +1,18 @@
+<svg class="art" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zeichnung: Ein Hirsch, ein Reh und ein Wildschwein gehen im Morgenlicht über eine begrünte Brücke, unten fahren Autos durch">
+<defs><clipPath id="hole"><path d="M400 520C400 380 490 325 600 325S800 380 800 520Z"/></clipPath></defs>
+<circle cx="850" cy="165" r="62" fill="var(--sun)"/><circle cx="850" cy="165" r="105" fill="var(--sun)" opacity=".28"/>
+<path fill="var(--m1)" d="M0 260 130 130Q155 108 180 135L290 220 400 95Q425 70 450 100L600 235 740 150Q765 135 790 155L920 235 1040 105Q1065 82 1090 108L1200 205V520H0Z"/>
+<path fill="var(--m2)" d="M0 300Q140 190 300 250T620 260T930 240T1200 250V520H0Z"/>
+<path fill="var(--g1)" d="M0 290C200 290 380 222 600 222S1000 290 1200 290V520H0Z"/>
+<path fill="var(--g2)" d="M0 350C180 350 330 262 600 262S1020 350 1200 350V520H0Z"/>
+<path fill="var(--stone)" d="M366 520C366 355 470 291 600 291S834 355 834 520Z"/><path fill="var(--stone2)" d="M366 520C366 355 470 291 600 291L600 325C490 325 400 380 400 520Z"/>
+<g clip-path="url(#hole)"><path fill="var(--s2)" d="M380 300H820V520H380Z"/><path fill="var(--m1)" d="M380 420 480 385 580 415 690 378 820 420V520H380Z"/><path fill="var(--g1)" d="M380 430H820V520H380Z"/>
+<path fill="var(--road)" d="M575 430H625L800 520H400Z"/><path fill="#fff" d="M598 430H602L606 520H594Z"/></g>
+<g id="car"><path fill="#fff" d="M662 500V482Q664 474 672 473L680 457Q683 452 690 452H722Q729 452 732 457L740 473Q748 474 750 482V500Z"/><path fill="var(--road)" d="M680 473 687 460H725L732 473Z"/><path fill="#1c1226" d="M668 500H684V510H668ZM728 500H744V510H728Z"/><circle cx="674" cy="484" r="6" fill="#ffd44d"/><circle cx="738" cy="484" r="6" fill="#ffd44d"/></g>
+<g><path fill="#d8315b" d="M460 500V482Q462 474 470 473L478 457Q481 452 488 452H520Q527 452 530 457L538 473Q546 474 548 482V500Z"/><path fill="var(--road)" d="M478 473 485 460H523L530 473Z"/><path fill="#1c1226" d="M466 500H482V510H466ZM526 500H542V510H526Z"/><path fill="#ff9d9d" d="M465 480H480V488H465ZM528 480H543V488H528Z"/></g>
+<g id="trees"></g>
+<g fill="var(--animal)" stroke="var(--animal)" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(560 226)"><path stroke="none" d="M-46-58Q-50-72-32-74L18-76Q30-80 38-104L46-122Q52-130 62-126L80-114Q82-107 74-106L60-104Q58-78 44-54Q36-42 20-42L-28-42Q-42-44-46-58Z"/><path d="M-38-50-36-26-40 0M-26-48-24-24-26 0M22-48 22-24 20 0M34-52 36-26 40 0" fill="none" stroke-width="7"/><path d="M52-124Q38-140 40-164M43-144 28-152M40-156 54-168M58-126Q66-142 84-152M70-142 68-160M78-149 94-146" fill="none" stroke-width="5"/><path d="M48-122 34-126" stroke-width="7"/><path d="M-46-66-52-58" stroke-width="7"/></g>
+<g transform="translate(425 238) scale(.68)"><path stroke="none" d="M-46-58Q-50-72-32-74L18-76Q30-80 38-104L46-122Q52-130 62-126L80-114Q82-107 74-106L60-104Q58-78 44-54Q36-42 20-42L-28-42Q-42-44-46-58Z"/><path d="M-38-50-36-26-40 0M-26-48-24-24-26 0M22-48 22-24 20 0M34-52 36-26 40 0" fill="none" stroke-width="7"/><path d="M50-122 36-136M55-124 50-142" stroke-width="8"/></g>
+<g transform="translate(735 238)"><path stroke="none" d="M-36-20Q-36-42-8-44Q18-46 30-32L48-20Q50-14 44-13L28-12Q18-8 0-10L-26-10Q-36-12-36-20Z"/><path d="M-26-14V0M-16-14V0M10-14V0M20-14V0" stroke-width="6"/><path d="M20-38 22-48" stroke-width="6"/></g></g>
+</svg>
