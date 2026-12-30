@@ -48,3 +48,8 @@ img{max-width:100%}
 .green+footer,main+script+footer{border-top:1px solid #ffffff40}
 .knopf{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:10px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.knopf:hover{text-decoration:underline}
 .weiter{font-weight:700;text-decoration:underline;text-underline-offset:3px}.intro p{max-width:48ch}
+.reg{display:inline-flex;gap:0 22px;flex-wrap:wrap}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.kopfz{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 28px;border-top:3px solid currentColor;padding-top:16px}.kopfz h2{font-size:clamp(27px,3.4vw,38px)}
+.hell{background:var(--pink)}.liste .meta span{font-weight:400}
+.eins{grid-template-columns:minmax(0,1fr)}@media(min-width:761px){.eins a{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:36px;align-content:center}.eins img{grid-row:1/9;margin:0}.eins h2,.eins h3{font-size:30px}.eins a>:nth-child(2){align-self:end}}
+.tag .knopf{margin-bottom:30px}
