@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://guteaura.ch/sitemap.xml
+Sitemap: https://guteaura.ch/sitemap-news.xml
