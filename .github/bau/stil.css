@@ -1,10 +1,12 @@
 @font-face{font-family:Figtree;src:url(fonts/figtree-latin-wght-normal.woff2) format('woff2');font-weight:300 900;font-display:swap}
 @font-face{font-family:Gabarito;src:url(fonts/gabarito-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1026);--ink:light-dark(#2b1238,#fbeef0);
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f4,#17111e);--ink:light-dark(#2b1238,#f4ecef);
 --s1:light-dark(#ff9f93,#2c1a4a);--s2:light-dark(#ffe19a,#a34a6b);--sun:light-dark(#fff6d2,#ffe9c2);
 --m1:light-dark(#e98d94,#5b2f63);--m2:light-dark(#a9628a,#43265a);--g1:light-dark(#2f8f5b,#1f6446);--g2:light-dark(#1d6b45,#134632);--g3:#0f3f2b;
 --stone:light-dark(#f3ddd0,#9c8093);--stone2:light-dark(#cfa9a5,#6d5470);--road:#3b2b4a;--animal:#3a1a1c;
---sea:light-dark(#0c7f8c,#0b4c5a);--sand:light-dark(#ffd98f,#d9a862);--pink:light-dark(#ffd3dc,#4a1f45);--hot:light-dark(#c21f4e,#ff9db4)}
+--sea:light-dark(#0c7f8c,#0b4c5a);--sand:light-dark(#ffd98f,#d9a862);--pink:light-dark(#ffd3dc,#4a1f45);--hot:light-dark(#c21f4e,#ff9db4);
+/* Ruhige Flächen: ein warmer Grund, weisse Karten mit feinem Rahmen, ein Akzent */
+--karte:light-dark(#fff,#221a2b);--linie:light-dark(#e4dbd3,#3d3247);--leise:light-dark(#65556b,#bcaec1);--flaeche:light-dark(#f3ede6,#1e1727);--fuss:light-dark(#2b1238,#100b16);--akzent:light-dark(#b3304f,#ff9db4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -43,7 +45,6 @@ footer{background:var(--g3);color:#f3fbf1;font-size:15px}
 img{max-width:100%}
 .intro{padding:clamp(14px,2.5vw,30px) 0 clamp(26px,4vw,46px)}.intro h1{font-size:clamp(33px,5.4vw,54px);max-width:18ch}.intro p{font-size:clamp(17px,2vw,20px);margin:12px 0 0}
 .tag{background:linear-gradient(var(--s1),var(--s2));border-top:3px solid var(--ink);padding-top:clamp(20px,3vw,34px)}.tag h2{font-size:clamp(27px,4vw,42px);max-width:20ch}.tag h2 a{text-decoration:none}.tag h2+p{margin:10px 0 0;font-size:18px}
-.top{background:var(--sun)!important}:root[data-theme=dark] .top{background:#1b1026!important}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .top{background:#1b1026!important}}
 .zwei{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.liste .meta{margin:0 0 4px!important;font-size:15px}
 .green+footer,main+script+footer{border-top:1px solid #ffffff40}
 .knopf{display:inline-flex;align-items:center;min-height:48px;margin-top:16px;padding:10px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}.knopf:hover{text-decoration:underline}
@@ -108,3 +109,41 @@ img{max-width:100%}
 .gitter a+a .kbild{grid-row:1/9;margin:0}.gitter a+a img{width:112px;height:112px;object-fit:cover}.gitter a+a .play{left:7px;bottom:7px;width:30px;min-height:30px;padding:0;justify-content:center}.gitter a+a .play span{display:none}.gitter a+a p:not(.meta),.gitter a+a .meta br,.gitter a+a .meta span{display:none}.gitter a+a h3{font-size:19px}.gitter a+a .meta{align-self:end}}
 
 .themen{display:flex;flex-wrap:wrap;gap:0 22px;max-width:none;margin:0 0 6px}.themen a{margin:0}.text .meta a{text-underline-offset:3px}
+/* Ruhiges Kleid: Rahmen statt Farbbänder. Steht am Schluss und gilt für alle Seiten */
+header.top,.kopf{background:var(--bg)}
+nav{border-bottom:1px solid var(--linie)}nav a:not(.logo){font-size:16px}.logo small{color:var(--leise);font-weight:500}
+nav a[aria-current]{text-decoration-color:var(--akzent)}
+.intro{padding:clamp(24px,3.4vw,44px) 0 clamp(20px,2.4vw,30px)}.intro p,.lead p{color:var(--leise)}
+.meta,.crumb,.note,.src,.anzahl,.dauer{color:var(--leise)}.meta{font-weight:500}.text .vor{font-weight:500}
+.band{padding-block:clamp(36px,4.6vw,60px)}.flaeche{background:var(--flaeche);border-block:1px solid var(--linie)}
+.kopfz{border-top:0;padding-top:0}.kopfz h2{font-size:clamp(25px,2.7vw,32px)}.mehr{font-weight:600;font-size:16px;text-decoration-color:var(--akzent)}
+/* Meldung des Tages: eine grosse gerahmte Karte */
+.tag{background:none;border:0}.tag>.in{padding-block:0 clamp(8px,1.4vw,20px)}
+.tag .rahmen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(24px,3.4vw,48px);align-items:center;background:var(--karte);border:1px solid var(--linie);border-radius:22px;padding:14px 14px 14px clamp(24px,3.4vw,48px)}.tag>.in{display:block}
+.tag h2{font-size:clamp(28px,3.3vw,42px)}.tag h2+p{color:var(--leise)}.tag .meta{color:var(--akzent)}.tagbild img{border-radius:12px}
+/* Karten */
+.liste{gap:22px}.liste>a{display:flex;flex-direction:column;background:var(--karte);border:1px solid var(--linie);border-radius:18px;padding:10px 10px 20px;transition:border-color .2s,box-shadow .2s}
+.liste>a:hover{border-color:color-mix(in srgb,var(--ink) 38%,var(--linie));box-shadow:0 8px 24px #2b123812}.liste>a>:not(.kbild){margin-inline:10px!important}
+.liste img,.tagbild img,.bild,.po{filter:saturate(.84)}.liste img{border-radius:10px}.kbild{margin-bottom:16px}.liste>a:hover img,.tagbild:hover img{filter:none}
+.liste p{color:var(--leise)}.liste .meta{font-size:14.5px}.liste h2,.liste h3{font-size:21px}.liste a:hover h2,.liste a:hover h3{text-decoration-thickness:1.5px}
+.liste .weiter{margin-top:auto;padding-top:14px;color:var(--ink);font-weight:600;font-size:15.5px;text-decoration-color:var(--akzent)}
+.liste .play{left:10px;bottom:10px;min-height:30px;padding:0 11px 0 9px;background:var(--karte);color:var(--ink);font-size:13.5px}.liste .play svg{fill:var(--akzent)}
+/* Videos im gleichen Rahmen */
+.regal li{background:var(--karte);border:1px solid var(--linie);border-radius:18px;padding:8px 8px 16px}.regal .po{border-radius:11px}.regal h2,.regal h3,.regal .meta{margin-inline:8px!important}.regal .meta{color:var(--leise)}
+.wand{gap:22px}.wahl button,.pfeile button{border-width:1.5px;border-color:color-mix(in srgb,var(--ink) 45%,transparent)}.wahl button:hover,.pfeile button:hover:enabled{background:var(--flaeche)}.wahl button[aria-pressed=true]:hover{background:var(--ink)}
+.po{background:var(--flaeche)}
+/* So prüfen wir */
+.rules{gap:18px}.rules>div{background:var(--karte);border:1px solid var(--linie);border-radius:18px;padding:22px 22px 24px}.rules h3{font-size:19px}.rules p{color:var(--leise);font-size:16px}
+/* Artikel */
+.bild{border:1px solid var(--linie);border-radius:18px}.two>div+div{align-self:start;background:var(--karte);border:1px solid var(--linie);border-radius:18px;padding:24px 26px 12px}.why{font-size:clamp(20px,2vw,24px)}
+.big{font-size:clamp(48px,7vw,84px);color:var(--akzent)}ol li{border-top:1px solid var(--linie)}
+footer,#frage{background:var(--fuss);color:#f6eef2}footer{border:0!important}
+@media(min-width:761px){.g1>a:first-child,.eins>a{display:grid;padding:14px 26px 14px 14px;align-content:center}.g1 a:first-child .kbild,.eins .kbild{margin:0}.g1 a:first-child .weiter,.eins .weiter{margin-top:0}.g2 a:nth-child(-n+2) h3{font-size:24px}.gitter{gap:22px}}
+@media(max-width:760px){.film{background:var(--karte);color:var(--ink);border:1px solid var(--linie)}.film .play svg{fill:#fff}
+.tag .rahmen{grid-template-columns:minmax(0,1fr);gap:0;padding:10px 10px 24px}.tagbild{margin:0 0 18px}.tagbild img{border-radius:12px}.tag .rahmen>div{padding-inline:10px}
+.liste{gap:14px}.gitter{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.gitter a+a{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:6px;padding:10px;border:1px solid var(--linie)}.gitter a:first-child{padding-bottom:20px}.gitter a+a img{width:104px;height:104px}
+.gitter a+a .weiter{display:none}.gitter a+a h3{font-size:18px}.gitter a+a .play{left:6px;bottom:6px}.gitter a+a .meta{align-self:end}.gitter a+a h3{align-self:start}
+.rules{gap:12px}.rules>div{padding:18px 20px 20px}.two>div+div{padding:20px 20px 8px}}
+@media(max-width:560px){.wand{gap:12px}.wand li{padding:6px 6px 14px}.wand h2,.wand .meta{margin-inline:6px!important}}
+.kopf .lead{padding-bottom:0!important}.flaeche>.in>h2{font-size:clamp(25px,2.7vw,32px)}
