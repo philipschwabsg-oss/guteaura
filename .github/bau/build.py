@@ -36,20 +36,22 @@ def kopf(t,b,pfad,p='',bild=None,alt='',art='website',extra='',index=True):
 '''
 def nav(p='',akt=''):
     rl=''.join(f'<a href="{p}{n.lower()}.html"{" aria-current=page" if n==akt else ""}>{n}</a>' for n,_ in REG)
-    return f'''<nav aria-label="Hauptnavigation"><a class="logo" href="{p}index.html">Gute Aura<small>Das Gegengewicht zu den schlechten Nachrichten</small></a><span class="reg">{rl}</span><a href="{p}archiv.html"{" aria-current=page" if akt=="alle" else ""}>Alle Meldungen</a><a href="{p}videos.html"{" aria-current=page" if akt=="videos" else ""}>Videos</a><a href="{p}ueber-uns.html">So prüfen wir</a></nav>'''
+    return f'''<nav aria-label="Hauptnavigation"><a class="logo" href="{p}index.html">Gute Aura<small>Das Gegengewicht zu den schlechten Nachrichten</small></a><span class="reg">{rl}<a href="{p}videos.html"{" aria-current=page" if akt=="videos" else ""}>Videos</a><a class="breit" href="{p}archiv.html"{" aria-current=page" if akt=="alle" else ""}>Alle Meldungen</a></span></nav>'''
 GA=f'<script src="%sstatistik.js" data-id="{e(S["ga4"])}" defer></script>' if S['ga4'] else ''
 def fuss(p=''):
     s='<a href="#" id="statwahl">Statistik erlauben oder ablehnen</a>' if S['ga4'] else ''
-    return f'''<footer><div class="in" style="padding-block:32px"><p class="logo" style="margin-bottom:8px">Gute Aura</p><p>Gute, geprüfte Nachrichten aus der Schweiz und der Welt.</p><a href="{p}archiv.html">Alle Meldungen</a><a href="{p}videos.html">Videos</a><a href="{p}ueber-uns.html">Über uns</a><a href="{p}feed.xml">RSS-Feed</a><a href="{p}impressum.html">Impressum und Datenschutz</a>{s}</div></footer>
-<script>document.querySelectorAll('[data-link]').forEach(b=>b.addEventListener('click',async()=>{{const o=b.textContent;try{{await navigator.clipboard.writeText(b.dataset.link);b.textContent='Kopiert'}}catch{{b.textContent='Kopieren ging nicht'}}setTimeout(()=>b.textContent=o,2000)}}))</script><script src="{p}film.js" defer></script>{GA%p if GA else ''}</body></html>'''
+    return f'''<footer><div class="in" style="padding-block:32px"><p class="logo" style="margin-bottom:8px">Gute Aura</p><p>Gute, geprüfte Nachrichten aus der Schweiz und der Welt.</p><a href="{p}archiv.html">Alle Meldungen</a><a href="{p}videos.html">Videos</a><a href="{p}ueber-uns.html">So prüfen wir</a><a href="{p}feed.xml">RSS-Feed</a><a href="{p}impressum.html">Impressum und Datenschutz</a>{s}</div></footer>
+<script src="{p}film.js" defer></script>{GA%p if GA else ''}</body></html>'''
 krume=lambda *x:{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':U+'/'+l} for i,(n,l) in enumerate(x)]}
 def teile(m):
     if 'text' in m:
         q=' und '.join(f'<a href="{e(u)}">{e(n)}</a>' for n,u in m['quellen'])
-        h='<div>'+''.join(f'<p>{e(a)}</p>' for a in m['text'])+(f'<p class="note">Gut zu wissen: {e(m["gut"])}</p>' if m.get('gut') else '')+f'</div><div><p class="why">Warum das gut ist: {e(m["warum"])}</p><p class="src">Quellen: {q}</p><button></button></div>'
+        h='<div>'+''.join(f'<p>{e(a)}</p>' for a in m['text'])+(f'<p class="note">Gut zu wissen: {e(m["gut"])}</p>' if m.get('gut') else '')+f'</div><div><p class="why">Warum das gut ist: {e(m["warum"])}</p><p class="src">Quellen: {q}</p></div>'
     else:h=(W/'szenen'/(m['id']+'.html')).read_text()
-    knopf=f'<button type="button" data-link="{e(m["titel"])}\n{U}/meldungen/{m["slug"]}.html">Text und Link kopieren</button>'
-    return re.sub(r'<button.*?</button>',lambda _:knopf,h,flags=re.S)
+    h=re.sub(r'<button.*?</button>','',h,flags=re.S);q=re.search(r'<p class="src">(.*?)</p>',h,re.S);seh=[];L=[]
+    for u,n in re.findall(r'<a href="([^"]+)">(.*?)</a>',q[1],re.S):
+        k=n.split(',')[0].strip();seh.append(k);z=seh.count(k);L.append(f'<a href="{u}">{k}{f" ({z})" if z>1 else ""}</a>')
+    return h.replace(q[0],'<p class="src">Quellen: '+', '.join(L)+'</p>')
 zeit=lambda m:max(1,round(len(re.sub('<[^>]+>',' ',teile(m)).split())/200))
 PLAY='<svg viewBox="0 0 13 14" aria-hidden="true"><path d="M1 1.4v11.2a.7.7 0 0 0 1.1.6l9-5.6a.7.7 0 0 0 0-1.2l-9-5.6A.7.7 0 0 0 1 1.4z"/></svg>'
 uhr=lambda s:f'{s//60}:{s%60:02d}'
@@ -64,7 +66,7 @@ def karte(m,p='',h='h2'):
 # Meldungen, je eine Seite
 for m in M:
     pf=f'meldungen/{m["slug"]}.html';h=teile(m);raus=lambda r:(re.search(r,h,re.S) or [''])[0]
-    text=''.join(x for x in re.findall(r'<p>.*?</p>',h.split('<div class="big">')[0],re.S));gut=raus(r'<p class="note">.*?</p>');why=raus(r'<p class="why">.*?</p>');src=raus(r'<p class="src">.*?</p>');btn=raus(r'<button.*?</button>')
+    text=''.join(x for x in re.findall(r'<p>.*?</p>',h.split('<div class="big">')[0],re.S));gut=raus(r'<p class="note">.*?</p>');why=raus(r'<p class="why">.*?</p>');src=raus(r'<p class="src">.*?</p>')
     zusatz=raus(r'<div class="big">.*?</ol>')
     q=re.findall(r'href="(https?://[^"]+)"',src);worte=len(re.sub('<[^>]+>',' ',text+gut+why).split())
     bilder=[f'{U}/bilder/{m["slug"]}{x}.jpg' for x in('','-4x3','-1x1')]
@@ -78,22 +80,21 @@ for m in M:
 <main><article class="in band" style="padding-top:0"><p class="crumb"><a href="../index.html">Startseite</a> / <a href="../{m['region'].lower()}.html">{e(m['region'])}</a></p>
 <div class="text"><p class="meta" style="margin-top:22px!important">{e(m['rubrik'])}, {e(m['ort'])}. Stand {e(m['stand'])}. Veröffentlicht am <time datetime="{m['zeit']}">{dat(m['zeit'])}</time>. Lesezeit rund {zeit(m)} Minute{'' if zeit(m)==1 else 'n'}</p><h1>{e(m['titel'])}</h1><p class="vor">{e(m['vorspann'])}</p></div>
 <div class="buehne{' mit' if v else ''}"><img class="bild" src="../bilder/{m['slug']}.jpg" width="1600" height="900" fetchpriority="high" alt="{e(m['alt'])}">{fi}</div><p class="note" style="margin-bottom:28px">{e(m.get('bildnachweis','Zeichnung: Gute Aura, mit KI erstellt'))}{'. Stimme im Video: KI von <a href="https://elevenlabs.io" rel="nofollow">elevenlabs.io</a>' if v else ''}</p>
-<div class="two"><div>{text}{gut}</div><div>{why}{src}{btn}</div></div>{'<div class="text" style="margin-top:40px">'+zusatz+'</div>' if zusatz else ''}</article>
+<div class="two"><div>{text}{gut}</div><div>{why}{src}</div></div>{'<div class="text" style="margin-top:40px">'+zusatz+'</div>' if zusatz else ''}</article>
 <section class="pink band"><div class="in"><h2>Noch eine gute Nachricht?</h2><div class="liste">{''.join(karte(x,'../','h3') for x in andere)}</div></div></section></main>
 '''+fuss('../'))
 # Startseite
 T='Gute Nachrichten aus der Schweiz und der Welt | Gute Aura';B='Jeden Tag gute Nachrichten, die stimmen: aus der Ostschweiz, der Schweiz und der Welt. Mit echten Quellen, kurz erzählt und ohne Schönfärberei.'
-a=M[0];sz=a.get('bild');held=(W/'szenen'/sz).read_text() if sz else f'<img class="art" src="bilder/{a["slug"]}.jpg" width="1600" height="900" fetchpriority="high" alt="{e(a["alt"])}">'
-if sz and sz!='held.svg':held=held.replace('<svg ',f'<svg class="art" role="img" aria-label="{e(a["alt"])}" ',1)
-hjs='<script>{'+(W/'szenen/held.js').read_text().split("q('#turtles')")[0]+'}</script>' if sz=='held.svg' else ''
+a=M[0]
+def gitter(ms):return f'<div class="liste gitter g{len(ms)%3}">'+''.join(karte(m,'','h3') for m in ms)+'</div>'
 VM=[m for m in M if film(m)]
 PF='<div class="pfeile"><a class="mehr" href="videos.html" style="margin-right:10px">Alle Videos</a><button type="button" aria-label="Zurück blättern"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg></button><button type="button" aria-label="Weiter blättern"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button></div>'
 shelf=f'<section class="nacht band regalz" id="videos"><div class="in"><div class="kopfz"><h2>Gute Nachrichten als Kurzvideo</h2>{PF}</div>{regal(VM[:10],"quer")}</div></section>' if VM else ''
-bloecke='';streif=0
+BL=[];streif=0
 for n,wo in REG:
-    ms=[m for m in M if m['region']==n and m is not a][:3]
+    ms=[m for m in M if m['region']==n and m is not a][:9]
     if ms:
-        bloecke+=f'''<section class="band{' hell' if streif%2 else ''}"><div class="in"><div class="kopfz"><h2>Gute Nachrichten {wo}</h2><a class="mehr" href="{n.lower()}.html">Alle {wo}</a></div>{reihe(ms)}</div></section>''';streif+=1
+        BL.append(f'''<section class="band{' hell' if streif%2 else ''}" id="{n.lower()}"><div class="in"><div class="kopfz"><h2>Gute Nachrichten {wo}</h2><a class="mehr" href="{n.lower()}.html">Alle {wo}</a></div>{gitter(ms)}</div></section>\n''');streif+=1
 J={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':U+'/#seite','url':U+'/','name':S['name'],'alternateName':'guteaura.ch','inLanguage':'de-CH','publisher':{'@id':ORG['@id']}},ORG,{'@type':'ItemList','itemListElement':[{'@type':'ListItem','position':i+1,'url':f'{U}/meldungen/{m["slug"]}.html'} for i,m in enumerate(M)]}]}
 regeln='''<div class="rules">
 <div><h3>Echte Quellen</h3><p>Jede Meldung hat einen Link. Was wir nicht belegen können, bringen wir nicht.</p></div>
@@ -101,14 +102,12 @@ regeln='''<div class="rules">
 <div><h3>Auch das Aber</h3><p>Ist etwas noch offen, steht es unter «Gut zu wissen».</p></div>
 <div><h3>Offen über KI</h3><p>Texte, Zeichnungen und Videos entstehen mit KI. Vor dem Veröffentlichen schaut ein Mensch drüber.</p></div></div>'''
 (Z/'index.html').write_text(kopf(T,B,'',extra=ld(J)+'\n')+f'''<header class="top" id="start"><div class="in">{nav()}
-<div class="intro"><h1>Genug Schlechtes gehört? Hier sind die guten Nachrichten.</h1><p>Aus der Schweiz und der Welt: von Menschen, Tieren und Ideen, die etwas besser machen. Geprüft und in rund einer Minute gelesen.</p></div></div></header>
-<main><article class="tag"><div class="in"><p class="meta">Gute Nachricht des Tages, <time datetime="{a['zeit']}">{dat(a['zeit'])}</time></p>
+<div class="intro"><h1>Genug Schlechtes gehört? <span>Hier sind die guten Nachrichten.</span></h1><p>Von Menschen, Tieren und Ideen, die etwas besser machen. Geprüft und in rund einer Minute gelesen.</p></div></div></header>
+<main><article class="tag"><div class="in"><div><p class="meta">Gute Nachricht des Tages, <time datetime="{a['zeit']}">{dat(a['zeit'])}</time></p>
 <h2><a href="meldungen/{a['slug']}.html">{e(a['titel'])}</a></h2><p>{e(a['teaser'])}</p><a class="knopf" href="meldungen/{a['slug']}.html">{e(a['mehr'])}</a></div>
-{held}</article>
-{shelf}
-{bloecke}
+<a class="tagbild" href="meldungen/{a['slug']}.html" tabindex="-1"><img src="bilder/{a['slug']}-4x3.jpg" width="1200" height="900" fetchpriority="high" alt="{e(a['alt'])}"></a></div></article>
+{BL[0]}{shelf}{''.join(BL[1:])}
 <section class="green band" id="regeln"><div class="in"><h2>So prüfen wir</h2>{regeln}</div></section></main>
-{hjs}
 '''+fuss())
 # Archiv, Rubriken erst ab drei Meldungen (sonst dünne Seiten)
 def liste(pf,t,h1,b,ms,akt='',index=True):(Z/pf).write_text(kopf(t,b,pf,index=index,extra=ld({'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','name':h1,'url':U+'/'+pf,'inLanguage':'de-CH'},krume(('Startseite',''),(h1,pf))]})+'\n')+f'''<header class="kopf"><div class="in">{nav(akt='alle' if pf=='archiv.html' else akt)}<div class="lead" style="padding-bottom:44px"><h1>{e(h1)}</h1><p>{e(b)}</p></div></div></header><main class="in band">{gruppen if pf=='archiv.html' else reihe(ms).replace('<h3','<h2').replace('</h3','</h2')}{'<p style="margin-top:40px">'+' '.join(f'<a href="{x}" style="margin-right:18px">{e(n)}</a>' for x,n in RUB)+'</p>' if pf=='archiv.html' and RUB else ''}</main>'''+fuss())
