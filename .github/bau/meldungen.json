@@ -10,6 +10,175 @@
  },
  "meldungen": [
   {
+   "id": "rettung",
+   "slug": "rettungskolonne-appenzell-depot",
+   "region": "Ostschweiz",
+   "rubrik": "Menschen",
+   "ort": "Schwende, Appenzell Innerrhoden",
+   "stand": "Dezember 2026",
+   "titel": "35 Freiwillige, ein Alpstein und endlich genug Platz",
+   "seo": "Rettungskolonne Appenzell: Neues Depot für 35 Freiwillige",
+   "teaser": "Seile, Bahren und Funkgeräte steckten jahrzehntelang in einer kleinen Garage. Jetzt haben die Bergretter ein richtiges Depot.",
+   "mehr": "Wer im Alpstein hilft",
+   "vorspann": "Wer im Alpstein in Not gerät, zählt auf Freiwillige. Jetzt ist ihr neues Depot fertig bezahlt.",
+   "beschreibung": "Rund 35 Freiwillige retten im Alpstein Menschen in Not. Ihr neues Depot in Schwende ist abgeschlossen, dank Spenden aus der Region.",
+   "alt": "Zeichnung: Bergretterinnen und Bergretter mit Helm vor einem Holzdepot, dahinter verschneite Berge und ein Helikopter",
+   "text": [
+    "Rund 40 bis 45 Mal im Jahr rückt die Rettungsstation Appenzell aus, oft für verletzte oder blockierte Leute in den Bergen. 4 Retterinnen und 31 Retter machen das freiwillig. Sogar ihr persönliches Material bezahlen sie selbst.",
+    "Das gemeinsame Material lagerte jahrzehntelang in einer kleinen Einzelgarage in Schwende. Dort wurde es zu eng. Im Frühling 2026 konnte das Team in ein neues Depot beim Sportplatz umziehen, im Juni war Einweihung.",
+    "Kurz vor Weihnachten kam der letzte gute Teil: Finanzierung und Schlussabrechnung sind abgeschlossen. Ermöglicht haben das Spenderinnen und Spender, vom Kanton bis zum Samariterverein. Die Retter legten auch selbst Hand an."
+   ],
+   "gut": "Trainiert wird jeden Donnerstagabend, ebenfalls freiwillig. Die Kosten waren im Frühling mit 350’000 Franken angegeben, eine definitive Zahl haben wir nicht gefunden.",
+   "warum": "Wer andere rettet, hat jetzt selbst einen guten Platz.",
+   "quellen": [
+    [
+     "Rettungsstation Appenzell, 2026",
+     "https://rsappenzell.ch/"
+    ],
+    [
+     "appenzell24, Dezember 2026",
+     "https://appenzell24.ch/news/projekt-neues-depot-ist-abgeschlossen/"
+    ]
+   ],
+   "zeit": "2026-12-31T19:40:00+01:00"
+  },
+  {
+   "id": "wal",
+   "slug": "seiwal-arabische-oryx-rote-liste-2026",
+   "region": "International",
+   "rubrik": "Natur und Tiere",
+   "ort": "Weltmeere und Arabien",
+   "stand": "Dezember 2026",
+   "titel": "Ein Wal und eine Antilope sind zurück",
+   "seo": "Seiwal und Arabische Oryx: Zwei Tiere erholen sich",
+   "teaser": "Der eine wurde fast leergejagt, die andere gab es in freier Natur gar nicht mehr. Jetzt geht es beiden besser.",
+   "mehr": "Was den beiden geholfen hat",
+   "vorspann": "Der Seiwal und die Arabische Oryx gelten seit Dezember als weniger gefährdet.",
+   "beschreibung": "Der Bestand der Seiwale hat sich seit den 1970er-Jahren wohl verdreifacht. Auch die Arabische Oryx steht auf der Roten Liste jetzt besser da.",
+   "alt": "Zeichnung: Ein Seiwal schwimmt dicht unter der Wasseroberfläche, auf der Düne dahinter stehen zwei weisse Oryxantilopen",
+   "text": [
+    "In den 1970er-Jahren war es für beide fast zu spät. Vom Seiwal lebten noch rund 15’000 erwachsene Tiere. Die Arabische Oryx, eine weisse Wüstenantilope, war in freier Natur ausgestorben.",
+    "Heute sind es geschätzt 45’000 Seiwale. Geholfen hat vor allem, dass man aufgehört hat, sie zu jagen. Seit Ende der 1970er-Jahre ist der Walfang in den meisten Gebieten verboten.",
+    "Bei der Oryx züchteten mehrere Länder gemeinsam Tiere nach und liessen sie frei. Jetzt leben wieder über 1200 erwachsene Tiere in Saudi-Arabien, Oman, den Emiraten und Israel. Am 3. Dezember 2026 hat die Weltnaturschutzunion beide auf der Roten Liste in eine tiefere Gefahrenstufe gesetzt."
+   ],
+   "gut": "Der Seiwal bleibt gefährdet. Es gibt immer noch 50 bis 70 Prozent weniger als 1956, und die Zahlen sind Schätzungen. Insgesamt gelten 50’633 Arten auf der Liste als bedroht.",
+   "warum": "Schutz braucht Jahrzehnte. Aber er wirkt.",
+   "quellen": [
+    [
+     "IUCN, 3.12.2026",
+     "https://iucn.org/press-release/202612/sei-whale-and-arabian-oryx-recoveries-highlight-conservation-wins-iucn-red"
+    ],
+    [
+     "Reuters, 3.12.2026",
+     "https://www.yahoo.com/news/science/articles/sei-whale-population-triples-protections-145924289.html"
+    ]
+   ],
+   "zeit": "2026-12-31T19:39:00+01:00"
+  },
+  {
+   "id": "bhutan",
+   "slug": "bhutan-malariafrei",
+   "region": "International",
+   "rubrik": "Gesundheit",
+   "ort": "Bhutan",
+   "stand": "Dezember 2026",
+   "titel": "Von fast 40’000 Malariafällen auf null",
+   "seo": "Bhutan ist malariafrei: Von fast 40’000 Fällen auf null",
+   "teaser": "Ein kleines Land im Himalaya hat geschafft, woran viele noch arbeiten. Dafür brauchte es über 60 Jahre.",
+   "mehr": "Wie Bhutan das geschafft hat",
+   "vorspann": "Seit Dezember gilt Bhutan offiziell als malariafrei. Der Weg dorthin war lang.",
+   "beschreibung": "Die WHO hat Bhutan am 16. Dezember 2026 für malariafrei erklärt. 1994 zählte das Land noch fast 40’000 Fälle. So hat es das geschafft.",
+   "alt": "Zeichnung: Eine Gesundheitshelferin spricht mit einer Familie vor einem Kloster im Himalaya, darüber hängen bunte Gebetsfahnen",
+   "text": [
+    "1994 war das schlimmste Jahr: Fast 40’000 Menschen erkrankten in Bhutan an Malaria. Heute hat das Land knapp 800’000 Einwohnerinnen und Einwohner.",
+    "Am 16. Dezember 2026 hat die Weltgesundheitsorganisation das Land offiziell für malariafrei erklärt. Die letzte Ansteckung im Land selbst war im November 2021.",
+    "Das Programm dafür läuft seit 1964. Geholfen hat vor allem Tempo: Wer krank ist, wird noch am gleichen Tag gratis behandelt. Innert ein bis zwei Tagen gehen Helferinnen und Helfer von Haus zu Haus und testen die Nachbarschaft. Auch mit Indien arbeitet Bhutan an der Grenze zusammen."
+   ],
+   "gut": "Malaria kann mit Reisenden wieder ins Land kommen, darum bleibt Bhutan wachsam. Weltweit starben 2025 laut WHO-Schätzung noch 634’000 Menschen daran.",
+   "warum": "Ein ganzes Land zeigt, dass man eine Krankheit loswerden kann.",
+   "quellen": [
+    [
+     "WHO, 16.12.2026",
+     "https://www.who.int/southeastasia/news/detail/16-12-2026-bhutan-certified-malaria-free-by-who"
+    ],
+    [
+     "AFP im Daily Star, 17.12.2026",
+     "https://www.thedailystar.net/news/world/south-asia/news/bhutan-certified-malaria-free-who-4362886"
+    ]
+   ],
+   "zeit": "2026-12-31T19:38:00+01:00"
+  },
+  {
+   "id": "kispi",
+   "slug": "neues-kinderspital-st-gallen",
+   "region": "Ostschweiz",
+   "rubrik": "Menschen",
+   "ort": "St. Gallen",
+   "stand": "September 2026",
+   "titel": "Im neuen Kinderspital dürfen die Eltern bleiben",
+   "seo": "Neues Kinderspital St. Gallen: Ein Bett für die Eltern",
+   "teaser": "Ein Bett für Mama oder Papa in jedem Zimmer, dazu ein Spielplatz auf dem Dach: So sieht das neue Kispi aus.",
+   "mehr": "Was im neuen Kispi anders ist",
+   "vorspann": "Seit dem Herbst ist das neue Ostschweizer Kinderspital offen. Es denkt auch an die Familien.",
+   "beschreibung": "Im neuen Ostschweizer Kinderspital in St. Gallen steht in jedem Patientenzimmer ein Zusatzbett für Angehörige. Dazu gibt es einen Dachgarten.",
+   "alt": "Zeichnung: Ein Kind mit rotem Ballon und seine Mutter vor dem neuen Kinderspital, daneben eine Ambulanz mit Herz",
+   "text": [
+    "36 Kinder und Jugendliche zogen am 26. September 2026 um, mitten in ihrer Behandlung. Acht Ambulanzen brachten sie vom alten ins neue Ostschweizer Kinderspital. Die Strecke war nur rund 500 Meter lang, die Planung dauerte Monate. Alle kamen sicher an.",
+    "Im neuen Haus steht in jedem Patientenzimmer ein zusätzliches Bett für Eltern oder Angehörige. Auf jeder Station gibt es Platz zum Spielen, dazu einen Dachgarten mit Spielplatz und eine Spitalschule. Über 200 Zeichnungen helfen, sich zurechtzufinden.",
+    "Mit umgezogen sind rund 1300 Möbel, 5000 medizinische Geräte und fast 5000 Kisten. Das alte Spital war seit 1966 in Betrieb."
+   ],
+   "gut": "Der Neubau kostete 217 Millionen Franken. Getragen wird das Spital von St. Gallen, Thurgau, beiden Appenzell und Liechtenstein.",
+   "warum": "Wer krank ist und klein, braucht nicht nur Medizin, sondern auch jemanden am Bett.",
+   "quellen": [
+    [
+     "stgallen24, 26.9.2026",
+     "https://stgallen24.ch/articles/408413-36-junge-patienten-sind-im-neuen-kispi-angekommen"
+    ],
+    [
+     "Landesspiegel, August 2026",
+     "https://landesspiegel.li/2026/08/neues-ostschweizer-kinderspital-eingeweiht/"
+    ],
+    [
+     "nau.ch, 20.8.2026",
+     "https://www.nau.ch/politik/regional/neues-ostschweizer-kinderspital-steht-vor-der-eroffnung-67163762"
+    ]
+   ],
+   "zeit": "2026-12-31T19:37:00+01:00"
+  },
+  {
+   "id": "kitz",
+   "slug": "rehkitzrettung-rekord-2026",
+   "region": "Schweiz",
+   "rubrik": "Natur und Tiere",
+   "ort": "Schweiz",
+   "stand": "Juli 2026",
+   "titel": "7590 Rehkitze hatten 2026 einen Schutzengel mit Propeller",
+   "seo": "Rehkitzrettung 2026: 7590 Kitze dank Drohnen gerettet",
+   "teaser": "Sie ducken sich ins Gras und bewegen sich nicht, auch wenn die Mähmaschine kommt. Zum Glück flog jemand vorher drüber.",
+   "mehr": "So finden Drohnen die Kitze",
+   "vorspann": "So viele Rehkitze wie noch nie haben Freiwillige in diesem Jahr vor der Mähmaschine gerettet.",
+   "beschreibung": "Freiwillige haben 2026 in der Schweiz 7590 Rehkitze mit Drohnen und Wärmebildkameras gerettet. Das ist ein Rekord. So läuft ein Einsatz ab.",
+   "alt": "Zeichnung: Eine Drohne beleuchtet ein Rehkitz im hohen Gras, daneben steht ein Mann mit Steuergerät",
+   "text": [
+    "Ein Rehkitz läuft bei Gefahr nicht weg. Es duckt sich ins hohe Gras und bleibt still liegen. Gegen einen Fuchs hilft das, gegen eine Mähmaschine nicht.",
+    "Darum fliegen Freiwillige mit Drohnen über die Wiesen, bevor gemäht wird. Eine Wärmebildkamera zeigt, wo ein Tier liegt. Zwischen April und Juli 2026 fanden sie so 7590 Kitze rechtzeitig, mehr als je zuvor.",
+    "Rund 800 Teams waren unterwegs. Sie suchten 73’000 Hektaren ab, das ist etwa die halbe Fläche des Kantons Aargau. Möglich war das auch, weil die Rehkitzrettung Schweiz viele neue Pilotinnen und Piloten ausgebildet hat."
+   ],
+   "gut": "Trotzdem sterben laut Bund im Schnitt rund 1500 Kitze pro Jahr durch Mähmaschinen. Fachleute gehen von deutlich mehr aus. Die Rekordzahl stammt vom Verein selbst.",
+   "warum": "Früh aufstehen, eine Wiese absuchen, ein Leben retten. Und das 7590 Mal.",
+   "quellen": [
+    [
+     "SRF, 28.7.2026",
+     "https://www.srf.ch/news/schweiz/800-teams-im-einsatz-drohnen-retten-schweizweit-7590-rehkitze-vor-dem-maehertod"
+    ],
+    [
+     "toggenburg24, 29.7.2026",
+     "https://toggenburg24.ch/articles/396110-drohnen-retten-ueber-7500-rehkitze"
+    ]
+   ],
+   "zeit": "2026-12-31T19:36:00+01:00"
+  },
+  {
    "id": "wunsch",
    "slug": "wunschbaum-abtwil",
    "farbe": "pink",
