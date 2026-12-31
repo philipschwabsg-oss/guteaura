@@ -70,7 +70,7 @@ def main(ev,name,hol=foto):
         if not re.match(r'zur(ü|ue)ckziehen\b',ev['comment']['body'].strip().lower()) or not alt:return''
         L.remove(alt)
         for f in(R/'bilder').glob(alt['slug']+'*.jpg'):
-            if re.fullmatch(re.escape(alt['slug'])+r'(-4x3|-1x1|-teilen)?\.jpg',f.name):f.unlink()
+            if re.fullmatch(re.escape(alt['slug'])+r'(-4x3|-1x1|-teilen|-klein)?\.jpg',f.name):f.unlink()
         for x in('mp4','jpg'):(R/'videos'/f"{alt['slug']}.{x}").unlink(missing_ok=True)
         DB.write_text(json.dumps(d,ensure_ascii=False,indent=1));baue();return'Die Meldung ist zurückgezogen und in etwa einer Minute nicht mehr auf der Webseite.'
     m,im,art=lies(i,alt,L,hol);import motiv;motiv.speichere(m['slug'],R/'bilder',im,art)

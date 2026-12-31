@@ -5,6 +5,11 @@ W=pathlib.Path(__file__).parent;R=W.parent.parent;Z=W/'fertig'
 d=json.loads((W/'meldungen.json').read_text());S=d['seite'];U=S['url'];M=sorted(d['meldungen'],key=lambda m:m['zeit'],reverse=True)
 if Z.exists():shutil.rmtree(Z)
 Z.mkdir();(Z/'meldungen').mkdir()
+for m in M:
+    kl=R/'bilder'/(m['slug']+'-klein.jpg')
+    if not kl.exists():
+        from PIL import Image
+        Image.open(R/'bilder'/(m['slug']+'.jpg')).convert('RGB').resize((800,450),Image.LANCZOS).save(kl,quality=80,optimize=True,progressive=True)
 for o in('fonts','bilder','videos'):
     if (R/o).exists():shutil.copytree(R/o,Z/o)
 shutil.copy(W/'stil.css',Z);shutil.copy(W/'film.js',Z)
@@ -13,7 +18,7 @@ dat=lambda z:(lambda t:f'{t.day}. {MON[t.month-1]} {t.year}')(D.datetime.fromiso
 ld=lambda o:'<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace('<','\\u003c')+'</script>'
 REG=[('Ostschweiz','aus der Ostschweiz'),('Schweiz','aus der Schweiz'),('International','aus der Welt')]
 def reihe(ms):return f'<div class="liste{" eins" if len(ms)==1 else " zwei"}">'+''.join(karte(m,'','h3') for m in ms)+'</div>'
-ORG={'@type':'NewsMediaOrganization','@id':U+'/#gute-aura','name':S['name'],'url':U+'/','logo':{'@type':'ImageObject','url':U+'/icon-512.png','width':512,'height':512},'email':'info@guteaura.ch','slogan':'Das Gegengewicht zu den schlechten Nachrichten','founder':{'@type':'Person','name':'Philip Schwab'},'publishingPrinciples':U+'/ueber-uns.html','correctionsPolicy':U+'/impressum.html',**({'sameAs':S['profile']} if S['profile'] else {})}
+ORG={'@type':'NewsMediaOrganization','@id':U+'/#gute-aura','name':S['name'],'url':U+'/','logo':{'@type':'ImageObject','url':U+'/icon-512.png','width':512,'height':512},'email':'info@guteaura.ch','slogan':'Das Gegengewicht zu den schlechten Nachrichten','address':{'@type':'PostalAddress','addressLocality':'St. Gallen','addressRegion':'SG','addressCountry':'CH'},'areaServed':[{'@type':'Country','name':'Schweiz'},{'@type':'AdministrativeArea','name':'Ostschweiz'}],'knowsLanguage':'de-CH','founder':{'@type':'Person','name':'Philip Schwab'},'publishingPrinciples':U+'/ueber-uns.html','correctionsPolicy':U+'/impressum.html',**({'sameAs':S['profile']} if S['profile'] else {})}
 def kopf(t,b,pfad,p='',bild=None,alt='',art='website',extra='',index=True):
     k=U+'/'+pfad;bild=bild or 'bilder/'+M[0]['slug']+'-teilen.jpg';alt=alt or M[0]['alt'];g=''
     if S['google']:g+=f'<meta name="google-site-verification" content="{e(S["google"])}">\n'
@@ -36,11 +41,11 @@ def kopf(t,b,pfad,p='',bild=None,alt='',art='website',extra='',index=True):
 '''
 def nav(p='',akt=''):
     rl=''.join(f'<a href="{p}{n.lower()}.html"{" aria-current=page" if n==akt else ""}>{n}</a>' for n,_ in REG)
-    return f'''<nav aria-label="Hauptnavigation"><a class="logo" href="{p}index.html">Gute Aura<small>Das Gegengewicht zu den schlechten Nachrichten</small></a><span class="reg">{rl}<a href="{p}videos.html"{" aria-current=page" if akt=="videos" else ""}>Videos</a><a class="breit" href="{p}archiv.html"{" aria-current=page" if akt=="alle" else ""}>Alle Meldungen</a></span></nav>'''
+    return f'''<nav aria-label="Hauptnavigation"><a class="logo" href="{p or './'}">Gute Aura<small>Das Gegengewicht zu den schlechten Nachrichten</small></a><span class="reg">{rl}<a href="{p}videos.html"{" aria-current=page" if akt=="videos" else ""}>Videos</a><a class="breit" href="{p}archiv.html"{" aria-current=page" if akt=="alle" else ""}>Alle Meldungen</a></span></nav>'''
 GA=f'<script src="%sstatistik.js" data-id="{e(S["ga4"])}" defer></script>' if S['ga4'] else ''
 def fuss(p=''):
     s='<a href="#" id="statwahl">Statistik erlauben oder ablehnen</a>' if S['ga4'] else ''
-    return f'''<footer><div class="in" style="padding-block:32px"><p class="logo" style="margin-bottom:8px">Gute Aura</p><p>Gute, geprüfte Nachrichten aus der Schweiz und der Welt.</p><a href="{p}archiv.html">Alle Meldungen</a><a href="{p}videos.html">Videos</a><a href="{p}ueber-uns.html">So prüfen wir</a><a href="{p}feed.xml">RSS-Feed</a><a href="{p}impressum.html">Impressum und Datenschutz</a>{s}</div></footer>
+    return f'''<footer><div class="in" style="padding-block:32px"><p class="logo" style="margin-bottom:8px">Gute Aura</p><p>Gute, geprüfte Nachrichten aus der Schweiz und der Welt.</p><p class="themen">{''.join(f'<a href="{p}{x}">{e(n)}</a>' for x,n in [('schweiz.html','Gute Nachrichten Schweiz'),('ostschweiz.html','Gute Nachrichten Ostschweiz')]+[(slug(o)+'.html','Gute Nachrichten '+o) for o in ORT]+[(slug(w)+'.html',w) for w in THEMA]+[(f'gute-nachrichten-{j}.html',f'Gute Nachrichten {j}') for j in JAHR])}</p><a href="{p}archiv.html">Alle Meldungen</a><a href="{p}videos.html">Videos</a><a href="{p}ueber-uns.html">So prüfen wir</a><a href="{p}feed.xml">RSS-Feed</a><a href="{p}impressum.html">Impressum und Datenschutz</a>{s}</div></footer>
 <script src="{p}film.js" defer></script>{GA%p if GA else ''}</body></html>'''
 krume=lambda *x:{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i+1,'name':n,'item':U+'/'+l} for i,(n,l) in enumerate(x)]}
 def teile(m):
@@ -62,7 +67,14 @@ def spiel(m,p,innen,ziel=True,extra=''):
     v=film(m);return f'''<a class="spiel" data-film href="{p}videos/{m["slug"]}.mp4" data-titel="{e(m["titel"])}" data-stand="{e(m["ort"])}. Stand {e(m["stand"])}"{f' data-meldung="{p}meldungen/{m["slug"]}.html"' if ziel else ''}{extra}><span class="po"><img src="{p}videos/{m["slug"]}.jpg" width="540" height="960" loading="lazy" alt="Standbild aus dem Video: {e(v["titel"])}"><span class="play">{PLAY}<span>{uhr(v["sek"])}</span></span></span>{innen}</a>'''
 def regal(ms,art,p='',id=''):return f'<ul class="regal {art}"{f' id="{id}"' if id else ''}>'+''.join(f'<li data-region="{m["region"]}" data-video="1">'+spiel(m,p,f'<h3>{e(m["titel"])}</h3><p class="meta">{e(m["ort"])}<br>{dat(m["zeit"])}</p>')+'</li>' for m in ms)+'</ul>'
 def karte(m,p='',h='h2'):
-    v=film(m);return f'<a href="{p}meldungen/{m["slug"]}.html" data-region="{m["region"]}"{' data-video="1"' if v else ''}><span class="kbild"><img src="{p}bilder/{m["slug"]}.jpg" width="1600" height="900" loading="lazy" alt="{e(m["alt"])}">{f'<span class="play">{PLAY}<span>Mit Video</span></span>' if v else ''}</span><p class="meta">{e(m["rubrik"])}, {e(m["ort"])}<br><span>Stand {e(m["stand"])}</span></p><{h}>{e(m["titel"])}</{h}><p>{e(m["teaser"])}</p><p class="weiter">{e(m["mehr"])}</p></a>'
+    v=film(m);return f'<a href="{p}meldungen/{m["slug"]}.html" data-region="{m["region"]}"{' data-video="1"' if v else ''}><span class="kbild"><img src="{p}bilder/{m["slug"]}-klein.jpg" srcset="{p}bilder/{m["slug"]}-klein.jpg 800w, {p}bilder/{m["slug"]}.jpg 1600w" sizes="(max-width:760px) 92vw, 400px" width="1600" height="900" loading="lazy" alt="{e(m["alt"])}">{f'<span class="play">{PLAY}<span>Mit Video</span></span>' if v else ''}</span><p class="meta">{e(m["rubrik"])}, {e(m["ort"])}<br><span>Stand {e(m["stand"])}</span></p><{h}>{e(m["titel"])}</{h}><p>{e(m["teaser"])}</p><p class="weiter">{e(m["mehr"])}</p></a>'
+# Themen und Orte bekommen ab drei Meldungen eine eigene Seite, vorher wären sie zu dünn
+slug=lambda s:re.sub('[^a-z0-9]+','-',s.lower().translate(str.maketrans({'ä':'ae','ö':'oe','ü':'ue'}))).strip('-')
+CH=[m for m in M if m['region']!='International']
+THEMA={w:ms for w in dict.fromkeys(m['rubrik'] for m in M) if len(ms:=[m for m in M if m['rubrik']==w])>=3}
+ORTE=[('St. Gallen',('St. Gallen',)),('Thurgau',('Thurgau',)),('Appenzell',('Appenzell',)),('Graubünden',('Graubünden','Chur')),('Zürich',('Zürich',)),('Bern',('Bern',)),('Luzern',('Luzern',)),('Basel',('Basel',)),('Aargau',('Aargau',))]
+ORT={n:ms for n,w in ORTE if len(ms:=[m for m in CH if any(x in m['ort'] for x in w)])>=3}
+JAHR={j:ms for j in dict.fromkeys(m['stand'][-4:] for m in M) if len(ms:=[m for m in M if m['stand'].endswith(j)])>=8}
 # Meldungen, je eine Seite
 for m in M:
     pf=f'meldungen/{m["slug"]}.html';h=teile(m);raus=lambda r:(re.search(r,h,re.S) or [''])[0]
@@ -70,16 +82,16 @@ for m in M:
     zusatz=raus(r'<div class="big">.*?</ol>')
     q=re.findall(r'href="(https?://[^"]+)"',src);worte=len(re.sub('<[^>]+>',' ',text+gut+why).split())
     bilder=[f'{U}/bilder/{m["slug"]}{x}.jpg' for x in('','-4x3','-1x1')]
-    J={'@context':'https://schema.org','@graph':[{'@type':'NewsArticle','@id':f'{U}/{pf}#meldung','mainEntityOfPage':f'{U}/{pf}','headline':m['titel'],'description':m['beschreibung'],'image':bilder,'datePublished':m['zeit'],'dateModified':m.get('geaendert',m['zeit']),'inLanguage':'de-CH','articleSection':m['rubrik'],'contentLocation':{'@type':'Place','name':m['ort']},'author':{'@type':'Organization','name':'Redaktion Gute Aura','url':U+'/ueber-uns.html'},'publisher':{'@id':ORG['@id']},'isBasedOn':q,'isAccessibleForFree':True,'wordCount':worte},ORG,krume(('Startseite',''),(m['region'],m['region'].lower()+'.html'),(m['titel'],pf))]}
+    J={'@context':'https://schema.org','@graph':[{'@type':'NewsArticle','@id':f'{U}/{pf}#meldung','mainEntityOfPage':f'{U}/{pf}','headline':m['titel'],'description':m['beschreibung'],'image':bilder,'datePublished':m['zeit'],'dateModified':m.get('geaendert',m['zeit']),'inLanguage':'de-CH','articleSection':m['rubrik'],'keywords':[k for k in [m.get('keyword')]+m.get('nebenkeywords',[])+['Gute Nachrichten '+m['region'] if m['region']!='International' else 'Gute Nachrichten'] if k],'thumbnailUrl':bilder[0],'contentLocation':{'@type':'Place','name':m['ort'],**({'address':{'@type':'PostalAddress','addressCountry':'CH'}} if m['region']!='International' else {})},'author':{'@type':'Organization','name':'Redaktion Gute Aura','url':U+'/ueber-uns.html'},'publisher':{'@id':ORG['@id']},'isBasedOn':q,'isAccessibleForFree':True,'wordCount':worte},ORG,krume(('Startseite',''),(m['region'],m['region'].lower()+'.html'),(m['titel'],pf))]}
     v=film(m)
     if v:J['@graph'].append({'@type':'VideoObject','name':m['titel'],'description':m['beschreibung'],'thumbnailUrl':[f'{U}/videos/{m["slug"]}.jpg'],'uploadDate':(v['ab']+'T06:00:00+01:00') if v.get('ab') else m['zeit'],'duration':f'PT{v["sek"]}S','contentUrl':f'{U}/videos/{m["slug"]}.mp4','inLanguage':'de-CH','publisher':{'@id':ORG['@id']}})
     fi='<div class="film" id="video">'+spiel(m,'../',f'<span class="text2"><span class="was">Video zur Meldung</span><span class="dauer">{v["sek"]} Sekunden, mit Untertiteln</span></span><svg class="pfeil" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>',False)+'<div class="klapp"><div></div></div></div>' if v else ''
-    ex=f'<meta property="article:published_time" content="{m["zeit"]}"><meta property="article:section" content="{e(m["rubrik"])}">\n'+ld(J)+'\n'
+    ex=f'<meta property="article:published_time" content="{m["zeit"]}"><meta property="article:modified_time" content="{m.get('geaendert',m['zeit'])}"><meta property="article:section" content="{e(m["rubrik"])}">\n'+ld(J)+'\n'
     andere=[x for x in M if x is not m];andere=(sorted(andere,key=lambda x:(x['region']!=m['region'])*2+(x['rubrik']!=m['rubrik'])))[:3]
     (Z/pf).write_text(kopf(m['seo'],m['beschreibung'],pf,'../',f'bilder/{m["slug"]}-teilen.jpg',m['alt'],'article',ex)+f'''<header class="kopf"><div class="in">{nav('../',m['region'])}</div></header>
-<main><article class="in band" style="padding-top:0"><p class="crumb"><a href="../index.html">Startseite</a> / <a href="../{m['region'].lower()}.html">{e(m['region'])}</a></p>
-<div class="text"><p class="meta" style="margin-top:22px!important">{e(m['rubrik'])}, {e(m['ort'])}. Stand {e(m['stand'])}. Veröffentlicht am <time datetime="{m['zeit']}">{dat(m['zeit'])}</time>. Lesezeit rund {zeit(m)} Minute{'' if zeit(m)==1 else 'n'}</p><h1>{e(m['titel'])}</h1><p class="vor">{e(m['vorspann'])}</p></div>
-<div class="buehne{' mit' if v else ''}"><img class="bild" src="../bilder/{m['slug']}.jpg" width="1600" height="900" fetchpriority="high" alt="{e(m['alt'])}">{fi}</div><p class="note" style="margin-bottom:28px">{e(m.get('bildnachweis','Zeichnung: Gute Aura, mit KI erstellt'))}{'. Stimme im Video: KI von <a href="https://elevenlabs.io" rel="nofollow">elevenlabs.io</a>' if v else ''}</p>
+<main><article class="in band" style="padding-top:0"><p class="crumb"><a href="../">Startseite</a> / <a href="../{m['region'].lower()}.html">{e(m['region'])}</a></p>
+<div class="text"><p class="meta" style="margin-top:22px!important">{f'<a href="../{slug(m["rubrik"])}.html">{e(m["rubrik"])}</a>' if m['rubrik'] in THEMA else e(m['rubrik'])}, {e(m['ort'])}. Stand {e(m['stand'])}. Veröffentlicht am <time datetime="{m['zeit']}">{dat(m['zeit'])}</time>. Lesezeit rund {zeit(m)} Minute{'' if zeit(m)==1 else 'n'}</p><h1>{e(m['titel'])}</h1><p class="vor">{e(m['vorspann'])}</p></div>
+<div class="buehne{' mit' if v else ''}"><img class="bild" src="../bilder/{m['slug']}.jpg" srcset="../bilder/{m['slug']}-klein.jpg 800w, ../bilder/{m['slug']}.jpg 1600w" sizes="(max-width:760px) 92vw, 1100px" width="1600" height="900" fetchpriority="high" alt="{e(m['alt'])}">{fi}</div><p class="note" style="margin-bottom:28px">{e(m.get('bildnachweis','Zeichnung: Gute Aura, mit KI erstellt'))}{'. Stimme im Video: KI von <a href="https://elevenlabs.io" rel="nofollow">elevenlabs.io</a>' if v else ''}</p>
 <div class="two"><div>{text}{gut}</div><div>{why}{src}</div></div>{'<div class="text" style="margin-top:40px">'+zusatz+'</div>' if zusatz else ''}</article>
 <section class="pink band"><div class="in"><h2>Noch eine gute Nachricht?</h2><div class="liste">{''.join(karte(x,'../','h3') for x in andere)}</div></div></section></main>
 '''+fuss('../'))
@@ -110,23 +122,32 @@ regeln='''<div class="rules">
 <section class="green band" id="regeln"><div class="in"><h2>So prüfen wir</h2>{regeln}</div></section></main>
 '''+fuss())
 # Archiv, Rubriken erst ab drei Meldungen (sonst dünne Seiten)
-def liste(pf,t,h1,b,ms,akt='',index=True):(Z/pf).write_text(kopf(t,b,pf,index=index,extra=ld({'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','name':h1,'url':U+'/'+pf,'inLanguage':'de-CH'},krume(('Startseite',''),(h1,pf))]})+'\n')+f'''<header class="kopf"><div class="in">{nav(akt='alle' if pf=='archiv.html' else akt)}<div class="lead" style="padding-bottom:44px"><h1>{e(h1)}</h1><p>{e(b)}</p></div></div></header><main class="in band">{gruppen if pf=='archiv.html' else reihe(ms).replace('<h3','<h2').replace('</h3','</h2')}{'<p style="margin-top:40px">'+' '.join(f'<a href="{x}" style="margin-right:18px">{e(n)}</a>' for x,n in RUB)+'</p>' if pf=='archiv.html' and RUB else ''}</main>'''+fuss())
-RUB=[];SEITEN=[];slug=lambda s:re.sub('[^a-z0-9]+','-',s.lower().translate(str.maketrans({'ä':'ae','ö':'oe','ü':'ue'}))).strip('-')
+def liste(pf,t,h1,b,ms,akt='',index=True,lead='',koerper='',unten=''):
+    J=[{'@type':'CollectionPage','@id':U+'/'+pf,'name':h1,'description':b,'url':U+'/'+pf,'inLanguage':'de-CH','isPartOf':{'@id':U+'/#seite'},'mainEntity':{'@type':'ItemList','numberOfItems':len(ms),'itemListElement':[{'@type':'ListItem','position':i+1,'url':f'{U}/meldungen/{m["slug"]}.html','name':m['titel']} for i,m in enumerate(ms)]}},krume(('Startseite',''),(h1,pf))]
+    (Z/pf).write_text(kopf(t,b,pf,bild=f'bilder/{ms[0]["slug"]}-teilen.jpg' if ms else None,alt=ms[0]['alt'] if ms else '',index=index,extra=ld({'@context':'https://schema.org','@graph':J})+'\n')+f'''<header class="kopf"><div class="in">{nav(akt='alle' if pf=='archiv.html' else akt)}<div class="lead" style="padding-bottom:44px"><h1>{e(h1)}</h1><p>{e(lead or b)}</p></div></div></header><main class="in band">{koerper or (gruppen if pf=='archiv.html' else reihe(ms).replace('<h3','<h2').replace('</h3','</h2'))}{f'<div class="text" style="margin-top:56px">{unten}</div>' if unten else ''}</main>'''+fuss())
+block=lambda t,ms,l='':f'<section style="margin-bottom:56px"><div class="kopfz"><h2>{e(t)}</h2>{l}</div>{reihe(ms)}</section>' if ms else ''
+RUB=[];SEITEN=[]
 WAHL=lambda ziel,vid:f'<div class="wahl" data-ziel="{ziel}" role="group" aria-label="Nach Region filtern" hidden>'+''.join(f'<button type="button" data-f="{f}" aria-pressed="{"true" if f=="alle" else "false"}">{n}</button>' for f,n in [('alle','Alle')]+[(n,n) for n,_ in REG]+([('video','Mit Video')] if vid else []))+'</div>'
 tage=list(dict.fromkeys(m['zeit'][:10] for m in M))
 gruppen=WAHL('tage',True)+f'<p class="anzahl" aria-live="polite">{len(M)} Meldungen, neuste zuerst</p><div id="tage">'+''.join(f'<section class="tagblock"><div class="kopfz"><h2><time datetime="{t}">{dat(t)}</time></h2></div>{reihe([m for m in M if m["zeit"][:10]==t]).replace(" eins","")}</section>' for t in tage)+'</div>'
-for n,wo in REG:
-    ms=[m for m in M if m['region']==n]
-    if 1:
-        if len(ms)>=3:SEITEN.append((n.lower()+'.html',n,ms))
-        liste(n.lower()+'.html',f'Gute Nachrichten {wo} | Gute Aura',f'Gute Nachrichten {wo}',f'Geprüfte gute Nachrichten {wo}, jede mit verlinkten Quellen und Datum.',ms,n,len(ms)>=3)
-for feld in('rubrik',):
-    for w in dict.fromkeys(m[feld] for m in M):
-        ms=[m for m in M if m[feld]==w]
-        if len(ms)>=3:RUB.append((slug(w)+'.html','Gute Nachrichten: '+w));SEITEN.append((slug(w)+'.html',w,ms))
-for pf,w,ms in SEITEN:
-  if w not in dict(REG):liste(pf,f'Gute Nachrichten: {w} | Gute Aura',f'Gute Nachrichten: {w}',f'Geprüfte gute Nachrichten zum Thema {w}, jede mit Quellen.',ms)
-liste('archiv.html','Alle guten Nachrichten im Archiv | Gute Aura','Alle guten Nachrichten','Das Archiv von Gute Aura: positive Meldungen aus der Schweiz und der Welt, jede mit verlinkten Quellen.',M)
+SO='<h2>Woher die Meldungen kommen</h2><p style="margin-top:14px">Wir suchen in Medien, bei Gemeinden, Vereinen und Hochschulen nach dem, was gelungen ist. Jede Meldung prüfen wir an zwei Quellen. <a href="ueber-uns.html">So prüfen wir</a>.</p>'
+wer=lambda ms:', '.join(dict.fromkeys(m['ort'].split(',')[0] for m in ms if m['ort'] not in('Schweiz','Ostschweiz','Waadt, Schweiz')))
+OS=[m for m in M if m['region']=='Ostschweiz'];SW=[m for m in M if m['region']=='Schweiz'];IN=[m for m in M if m['region']=='International']
+liste('schweiz.html','Gute Nachrichten Schweiz: aktuell und geprüft | Gute Aura','Gute Nachrichten aus der Schweiz','Aktuelle gute Nachrichten aus der Schweiz: was Menschen, Vereine und Gemeinden erreicht haben. Jede Meldung geprüft, kurz erzählt und mit Quellen.',CH,'Schweiz',len(CH)>=3,lead='Was in der Schweiz gelingt, von der Waadt bis in die Ostschweiz. Kurz erzählt und an zwei Quellen geprüft.' if SW and OS else '',koerper=block('Ganze Schweiz',SW)+block('Ostschweiz',OS,'<a class="mehr" href="ostschweiz.html">Alle aus der Ostschweiz</a>'),unten=SO)
+liste('ostschweiz.html','Gute Nachrichten Ostschweiz und St. Gallen | Gute Aura','Gute Nachrichten aus der Ostschweiz','Gute Nachrichten aus St. Gallen, dem Thurgau und dem Appenzellerland: kleine und grosse Erfolge aus der Region, geprüft und mit Quellen.',OS,'Ostschweiz',len(OS)>=3,lead='Gute Aura kommt aus St. Gallen. Darum steht hier zuerst, was vor unserer Haustüre gelingt.',unten=SO)
+liste('international.html','Gute Nachrichten aus der Welt: aktuell und geprüft | Gute Aura','Gute Nachrichten aus der Welt','Gute Nachrichten aus aller Welt zu Medizin, Natur und Menschen. Auf Deutsch, kurz erzählt, jede Meldung geprüft und mit Quellen.',IN,'International',len(IN)>=3)
+for n,ms in(('schweiz',CH),('ostschweiz',OS),('international',IN)):
+    if len(ms)>=3:SEITEN.append((n+'.html',n,ms))
+for o,ms in ORT.items():
+    SEITEN.append((slug(o)+'.html',o,ms));liste(slug(o)+'.html',f'Gute Nachrichten {o}: aktuell und geprüft | Gute Aura',f'Gute Nachrichten aus {o}',f'Gute Nachrichten aus {o} und Umgebung: {len(ms)} geprüfte Meldungen über Menschen, Orte und Ideen, jede mit Quellen und Datum.',ms,unten=SO)
+TEXT={'Natur und Tiere':'Gute Nachrichten für Natur und Tiere: Arten, die zurückkommen, und Projekte, die ihnen helfen. Geprüft, mit Quellen und Datum.','Menschen':'Gute Nachrichten über Menschen, die anderen helfen: Freiwillige, Spendenaktionen und Nachbarschaft. Geprüft, mit Quellen und Datum.','KI und Gesundheit':'Gute Nachrichten aus der Medizin und der künstlichen Intelligenz: was hilft und was noch offen ist. Geprüft und mit Quellen.','Wissen und Technik':'Gute Nachrichten aus Forschung und Technik: Erfindungen, die im Alltag helfen. Geprüft, mit Quellen und Datum.','Kultur':'Gute Nachrichten aus der Kultur: Orte, Bücher und Menschen, die begeistern. Geprüft, mit Quellen und Datum.'}
+for w,ms in THEMA.items():
+    RUB.append((slug(w)+'.html',w));SEITEN.append((slug(w)+'.html',w,ms));liste(slug(w)+'.html',f'Gute Nachrichten: {w} | Gute Aura',f'Gute Nachrichten: {w}',TEXT.get(w,f'Gute Nachrichten zum Thema {w}: geprüfte Meldungen aus der Schweiz und der Welt, jede mit Quellen und Datum.'),ms)
+ZAHL='null ein zwei drei vier fünf sechs sieben acht neun zehn elf zwölf'.split()
+for j,ms in JAHR.items():
+    n=ZAHL[len(ms)] if len(ms)<13 else str(len(ms));pf=f'gute-nachrichten-{j}.html';SEITEN.append((pf,j,ms));L=lambda l:[m for m in ms if m['region']==l]
+    liste(pf,f'Gute Nachrichten {j}: Was gelungen ist | Gute Aura',f'Gute Nachrichten {j}',f'Gute Nachrichten {j} aus der Schweiz und der Welt: {n} geprüfte Meldungen, die Mut machen, jede mit Quellen und Datum.',ms,lead=f'{n[0].upper()+n[1:]} Meldungen, die zeigen, was {j} gelungen ist. Keine vollständige Liste, dafür jede geprüft.',koerper=block('Aus der Ostschweiz',L('Ostschweiz'))+block('Aus der Schweiz',L('Schweiz'))+block('Aus der Welt',L('International')))
+liste('archiv.html','Alle guten Nachrichten im Archiv | Gute Aura','Alle guten Nachrichten','Das Archiv von Gute Aura: positive Nachrichten aus der Schweiz und der Welt, nach Datum und Region, jede mit verlinkten Quellen.',M,unten='<h2>Nach Thema</h2><p style="margin-top:14px">'+' '.join(f'<a href="{x}" style="margin-right:18px">{e(n)}</a>' for x,n in RUB)+'</p>' if RUB else '')
 # Videoseite
 (Z/'videos.html').write_text(kopf('Gute Nachrichten als Kurzvideo | Gute Aura','Gute Nachrichten als kurze Videos: aus der Ostschweiz, der Schweiz und der Welt. Mit Quellen, Datum und Untertiteln.','videos.html',extra=ld({'@context':'https://schema.org','@graph':[{'@type':'CollectionPage','name':'Videos','url':U+'/videos.html','inLanguage':'de-CH'},krume(('Startseite',''),('Videos','videos.html'))]})+'\n')+f'''<header class="kopf"><div class="in">{nav(akt='videos')}<div class="lead" style="padding-bottom:44px"><h1>Gute Nachrichten als Video</h1><p>Weniger als eine Minute pro Geschichte, mit Untertiteln. Die Quellen stehen im Bild und in der Meldung.</p></div></div></header><main class="nacht band"><div class="in nw">{WAHL('wand',False)}<p class="anzahl" aria-live="polite">{len(VM)} Videos, neuste zuerst</p>{regal(VM,'wand','','wand').replace('<h3','<h2').replace('</h3','</h2')}<p class="klein" style="margin-top:40px">Bilder und Stimme entstehen mit KI. Stimme: <a href="https://elevenlabs.io" rel="nofollow">elevenlabs.io</a></p></div></main>'''+fuss())
 # Über uns
@@ -141,7 +162,7 @@ else:ds='<p>Diese Seite setzt selber keine Cookies und benutzt keine Statistikpr
 <h2>Inhalte</h2><p>Texte, Zeichnungen und Videos entstehen mit Hilfe von KI. Die Stimme in den Videos ist künstlich und kommt von <a href="https://elevenlabs.io" rel="nofollow">elevenlabs.io</a>. Vor dem Veröffentlichen gibt sie ein Mensch frei. Fehler entdeckt? Bitte melden, wir korrigieren sie.</p>
 <h2>Datenschutz</h2>{ds}<p>Schriften und Videos liegen direkt auf der Seite. Beim Abspielen geht nichts an YouTube oder andere Plattformen.</p>
 <p>Die Seite läuft bei GitHub Pages. GitHub speichert dabei die IP-Adressen der Besucherinnen und Besucher aus Sicherheitsgründen. Mehr dazu steht in der <a href="https://docs.github.com/site-policy/privacy-policies/github-privacy-statement">Datenschutzerklärung von GitHub</a>.</p></div></main>'''+fuss())
-(Z/'404.html').write_text(re.sub(r'(href|src)="(?!https?:|/|#|mailto)',r'\1="/',kopf('Seite nicht gefunden | Gute Aura','Diese Seite gibt es nicht.','404.html',index=False)+f'<header class="kopf"><div class="in">{nav()}</div></header><main class="in band"><h1>Diese Seite gibt es nicht</h1><p style="margin-top:16px">Die gute Nachricht: <a href="index.html">Die Startseite schon</a>.</p></main>'+fuss()))
+(Z/'404.html').write_text(re.sub(r'(href|src)="(?!https?:|/|#|mailto)(?:\./)?',r'\1="/',kopf('Seite nicht gefunden | Gute Aura','Diese Seite gibt es nicht.','404.html',index=False)+f'<header class="kopf"><div class="in">{nav()}</div></header><main class="in band"><h1>Diese Seite gibt es nicht</h1><p style="margin-top:16px">Die gute Nachricht: <a href="/">Die Startseite schon</a>.</p></main>'+fuss()))
 # Statistik, nur mit Zustimmung
 if S['ga4']:(Z/'statistik.js').write_text('''{const id=document.currentScript.dataset.id,K='statistik',lies=()=>{try{return localStorage.getItem(K)}catch{return null}},merk=v=>{try{localStorage.setItem(K,v)}catch{}};
 const start=()=>{window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});gtag('js',new Date());gtag('config',id,{allow_google_signals:false});const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.append(s)};

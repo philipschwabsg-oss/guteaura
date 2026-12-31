@@ -106,3 +106,5 @@ img{max-width:100%}
 .tag>.in{grid-template-columns:minmax(0,1fr);gap:0;padding-top:0}.tagbild{order:-1;margin:0 calc(-1*max(5vw,16px)) 22px}.tagbild img{border-radius:0;aspect-ratio:16/10}
 .gitter{display:block}.gitter a+a{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;padding:16px 0;border-top:1px solid color-mix(in srgb,currentColor 24%,transparent)}.gitter a:first-child{padding-bottom:18px}
 .gitter a+a .kbild{grid-row:1/9;margin:0}.gitter a+a img{width:112px;height:112px;object-fit:cover}.gitter a+a .play{left:7px;bottom:7px;width:30px;min-height:30px;padding:0;justify-content:center}.gitter a+a .play span{display:none}.gitter a+a p:not(.meta),.gitter a+a .meta br,.gitter a+a .meta span{display:none}.gitter a+a h3{font-size:19px}.gitter a+a .meta{align-self:end}}
+
+.themen{display:flex;flex-wrap:wrap;gap:0 22px;max-width:none;margin:0 0 6px}.themen a{margin:0}.text .meta a{text-underline-offset:3px}

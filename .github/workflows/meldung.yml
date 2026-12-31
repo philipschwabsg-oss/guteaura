@@ -40,6 +40,20 @@ jobs:
           git -c user.name="Gute Aura" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Webseite neu gebaut"
           git push origin HEAD:main
           gh api -X POST "repos/$REPO/pages/builds"
+          echo "seiten=$(git diff --name-only HEAD~1 HEAD -- '*.html' ':!404.html' ':!.github' | tr '\n' ' ')" >> "$GITHUB_OUTPUT"
+      # Meldet geänderte Seiten an Bing und andere Suchmaschinen (IndexNow, gratis). Google liest die Sitemap.
+      - if: steps.hoch.outputs.seiten != ''
+        continue-on-error: true
+        env:
+          SEITEN: ${{ steps.hoch.outputs.seiten }}
+        run: |
+          sleep 75
+          python3 - <<'PY'
+          import json,os,urllib.request
+          k='7c1e5a0b94d24f6f8a3be2d6915c07ab';u=['https://guteaura.ch/'+('' if s=='index.html' else s) for s in os.environ['SEITEN'].split()][:500]
+          r=urllib.request.Request('https://api.indexnow.org/indexnow',json.dumps({'host':'guteaura.ch','key':k,'keyLocation':f'https://guteaura.ch/{k}.txt','urlList':u}).encode(),{'Content-Type':'application/json; charset=utf-8'})
+          print(len(u),'Seiten gemeldet, Antwort',urllib.request.urlopen(r,timeout=30).status)
+          PY
       - if: steps.bau.outputs.antwort == 'ja'
         env:
           GH_TOKEN: ${{ github.token }}

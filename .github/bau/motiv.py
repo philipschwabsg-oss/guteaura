@@ -1,7 +1,7 @@
 """Zeichnet ein Bild, wenn keine Foto mitkommt, und schneidet Fotos auf die vier Formate zu."""
 import math,random,zlib
 from PIL import Image,ImageDraw,ImageOps
-G={'':(1600,900),'-4x3':(1200,900),'-1x1':(1200,1200),'-teilen':(1200,630)}
+G={'':(1600,900),'-4x3':(1200,900),'-1x1':(1200,1200),'-teilen':(1200,630),'-klein':(800,450)}
 def _huegel(d,b,h,y,amp,phase,farbe,f=1.0):
     d.polygon([(0,h)]+[(x,y+amp*math.sin(x/b*math.pi*2*f+phase)+amp*.4*math.sin(x/b*math.pi*5*f+phase*2)) for x in range(0,b+9,8)]+[(b,h)],fill=farbe)
 def _tanne(d,x,y,s):
