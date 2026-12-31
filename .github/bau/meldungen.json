@@ -10,6 +10,98 @@
  },
  "meldungen": [
   {
+   "id": "wunsch",
+   "slug": "wunschbaum-abtwil",
+   "farbe": "pink",
+   "zeit": "2026-12-31T10:09:35+01:00",
+   "stand": "Dezember 2026",
+   "bild": "wunschbaum.svg",
+   "region": "Ostschweiz",
+   "rubrik": "Menschen",
+   "ort": "Abtwil, St. Gallen",
+   "titel": "50 Kinderwünsche, nach zweieinhalb Tagen alle weg",
+   "seo": "Wunschbaum Abtwil: 50 Kinderwünsche in zweieinhalb Tagen",
+   "beschreibung": "Am Weihnachtsbaum in Abtwil hingen 50 Wünsche von Kindern aus Familien mit wenig Geld. So schnell hatte das Dorf alle Kugeln gepflückt.",
+   "vorspann": "In Abtwil hingen Kinderwünsche am Weihnachtsbaum. Das Dorf war schneller als das Gemeindeblatt.",
+   "alt": "Zeichnung: Menschen pflücken im Schnee bunte Wunschkugeln von einem grossen Weihnachtsbaum auf dem Dorfplatz",
+   "keyword": "Wunschbaum Abtwil",
+   "nebenkeywords": [
+    "Gaiserwald",
+    "Weihnachten Kinderwünsche"
+   ],
+   "teaser": "Der Aufruf lag noch nicht einmal in allen Briefkästen, da war der Baum schon leer. Und dann kamen die Rückfragen.",
+   "mehr": "Was die Leute wissen wollten"
+  },
+  {
+   "id": "stibi",
+   "slug": "stiftsbibliothek-besucherrekord-2026",
+   "farbe": "green",
+   "zeit": "2026-12-31T10:08:35+01:00",
+   "stand": "Dezember 2026",
+   "bild": "bibliothek.svg",
+   "region": "Ostschweiz",
+   "rubrik": "Kultur",
+   "ort": "St. Gallen",
+   "titel": "Die Stiftsbibliothek steht vor einem Rekord",
+   "seo": "Stiftsbibliothek St. Gallen: Rekord mit über 200'000 Gästen",
+   "beschreibung": "Die Stiftsbibliothek St. Gallen rechnet für 2026 mit rund 205'000 Eintritten, so vielen wie nie. Warum so viele kommen und was im Winter läuft.",
+   "vorspann": "Rund 205'000 Eintritte erwartet die Stiftsbibliothek St. Gallen für 2026. So viele waren es noch nie.",
+   "alt": "Zeichnung: Eine Familie und ein Besucher in einem barocken Bibliothekssaal, in der Mitte liegt ein altes Buch",
+   "keyword": "Stiftsbibliothek St. Gallen Rekord",
+   "nebenkeywords": [
+    "stille Stunde Silvester",
+    "Landesmuseum Zürich"
+   ],
+   "teaser": "In den 1930er-Jahren kamen etwa 5000 Leute im Jahr. Heute sind es rund vierzigmal so viele, und an Silvester wird es ganz still.",
+   "mehr": "Warum alle in die Bibliothek wollen"
+  },
+  {
+   "id": "herz",
+   "slug": "gib-es-haerz-glueckskette-2026",
+   "farbe": "sea",
+   "zeit": "2026-12-31T10:07:35+01:00",
+   "stand": "Dezember 2026",
+   "bild": "herz.svg",
+   "region": "Schweiz",
+   "rubrik": "Menschen",
+   "ort": "Schweiz",
+   "titel": "5,3 Millionen Franken für junge Menschen",
+   "seo": "«Gib es Härz»: 5,3 Millionen Franken für junge Menschen",
+   "beschreibung": "In einer Woche kamen bei Glückskette und SRG 5,3 Millionen Franken für junge Menschen in Krisen zusammen. Auch dank Pedalo, Pony und Drehorgel.",
+   "vorspann": "Eine Woche lang sammelte die Schweiz für Jugendliche in Not, mit ziemlich verrückten Ideen.",
+   "alt": "Zeichnung: Zwei Menschen winken aus einem kleinen Boot mit einem grossen Herz als Segel auf einem Bergsee",
+   "keyword": "Gib es Härz 2026",
+   "nebenkeywords": [
+    "Glückskette Spenden",
+    "Jugendliche in Not Schweiz"
+   ],
+   "teaser": "Ein Pedalo, ein Pony mit pinker Mütze und eine Drehorgel: So kreativ hat die Schweiz vor Weihnachten für Jugendliche gesammelt.",
+   "mehr": "Wofür das Geld ist"
+  },
+  {
+   "id": "inku",
+   "slug": "brutkasten-incunest-350-euro",
+   "farbe": "sea",
+   "zeit": "2026-12-31T10:06:35+01:00",
+   "stand": "Dezember 2026",
+   "bild": "brutkasten.svg",
+   "region": "International",
+   "rubrik": "Wissen und Technik",
+   "ort": "Spanien und 37 Länder",
+   "titel": "Ein Brutkasten, der mit einer Autobatterie läuft",
+   "seo": "IncuNest: Der Brutkasten, der mit einer Autobatterie läuft",
+   "beschreibung": "Ein Verein aus Spanien baut Brutkästen mit Material für 350 Euro. 305 Stück sind in 37 Ländern verteilt. Was sie können und was noch offen ist.",
+   "vorspann": "Material für rund 350 Euro, aufgebaut in einer Viertelstunde: So hilft ein spanischer Verein Frühgeborenen.",
+   "alt": "Zeichnung: Ein Baby schläft mit roter Mütze in einem Brutkasten, der an eine Autobatterie angeschlossen ist",
+   "keyword": "IncuNest Brutkasten",
+   "nebenkeywords": [
+    "Frühgeborene",
+    "Medical Open World"
+   ],
+   "teaser": "In Europa kostet so ein Gerät schnell 35'000 Euro. Ein Ingenieur aus Spanien fand einen viel günstigeren Weg.",
+   "mehr": "So funktioniert der Brutkasten"
+  },
+  {
    "id": "leucht",
    "slug": "gluehwuermchen-ostschweiz",
    "farbe": "green",
@@ -19,19 +111,20 @@
    "region": "Ostschweiz",
    "rubrik": "Natur und Tiere",
    "ort": "Ostschweiz",
-   "titel": "2465 kleine Lichter in der Nacht",
-   "seo": "Glühwürmchen in der Ostschweiz: 2465 kleine Lichter",
-   "beschreibung": "Über 100 Freiwillige suchten Glühwürmchen in der Ostschweiz und fanden 2465 Tiere in 81 Gebieten. Wo sie leben und was ihnen hilft.",
-   "vorspann": "Über 100 Freiwillige haben in der Ostschweiz Glühwürmchen gesucht. Fündig wurden sie sogar in der Stadt St. Gallen.",
+   "titel": "Stopp! Unter dem Laub schläft vielleicht ein Glühwürmchen",
+   "seo": "Glühwürmchen im Winter: Darum das Laub liegen lassen",
+   "beschreibung": "Glühwürmchen überwintern als Larven unter Laub und Ästen. Eine neue Zählung zeigt, wo sie in der Ostschweiz leben und was ihnen jetzt hilft.",
+   "vorspann": "Jetzt im Winter liegen die Larven unter Laub und Ästen. Eine neue Zählung zeigt, wo sie in der Ostschweiz leben.",
    "alt": "Zeichnung: Ein Glühwürmchen leuchtet an einem Grashalm, dahinter glimmen viele kleine Lichter in einer Wiese bei Vollmond",
-   "keyword": "Glühwürmchen Ostschweiz",
+   "keyword": "Glühwürmchen Winter",
    "nebenkeywords": [
     "Leuchtkäfer Schweiz",
     "Galgentobel",
     "WWF Walter Zoo"
    ],
-   "teaser": "Über 100 Freiwillige zogen nachts los und suchten Glühwürmchen. Fündig wurden sie auch dort, wo es zwei von ihnen nie gedacht hätten: in der Stadt.",
-   "mehr": "Wo die Glühwürmchen leuchten"
+   "teaser": "Rechen weglegen: Unter dem Laub könnten jetzt Glühwürmchen schlafen. In der Ostschweiz haben Freiwillige 2465 Tiere gezählt.",
+   "mehr": "So hilfst du ihnen jetzt",
+   "geaendert": "2026-12-31T10:09:35+01:00"
   },
   {
    "id": "biber",
