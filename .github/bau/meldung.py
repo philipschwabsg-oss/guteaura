@@ -49,7 +49,9 @@ def lies(issue,alt,alle,hol=foto):
     if im is not None and not nach:raise Halt('Zum Foto fehlt der Bildnachweis, zum Beispiel «Foto: Philip Schwab».')
     jetzt=D.datetime.now(ZoneInfo('Europe/Zurich')).isoformat(timespec='seconds')
     m={'id':f'issue-{issue["number"]}','slug':s,'zeit':alt['zeit'] if alt else jetzt,'stand':st,'region':reg,'rubrik':rub,'ort':g('ort'),'titel':t,'seo':kurz(g('google-titel') or t,65),'beschreibung':kurz(g('beschreibung') or g('anriss').replace('\n',' '),155),'vorspann':g('anriss').replace('\n',' '),'teaser':g('anriss').replace('\n',' '),'mehr':g('link-text') or 'Ganze Meldung lesen','text':text,'gut':g('gut zu wissen').replace('\n',' '),'warum':re.sub(r'^warum das gut ist:\s*','',g('warum das gut ist'),flags=re.I).replace('\n',' '),'quellen':q}
-    if alt:m['geaendert']=jetzt
+    if alt:
+        m['geaendert']=jetzt
+        if alt.get('video'):m['video']=alt['video']
     art='wasser' if re.search(r'see\b|meer|fluss|wasser|fisch|schiff',(t+' '+rub+' '+m['ort']).lower()) else 'berge' if 'natur' in rub.lower() else 'dorf'
     if im is not None:m['alt']=g('alt-text') or f'Foto zur Meldung: {t}';m['bildnachweis']=nach
     else:m['alt']={'wasser':'Zeichnung: Ein Segelboot auf dem Wasser vor Bergen im Morgenlicht','berge':'Zeichnung: Hügel, Tannen und Berge im Morgenlicht','dorf':'Zeichnung: Häuser und ein Kirchturm vor Bergen im Morgenlicht'}[art]
@@ -69,6 +71,7 @@ def main(ev,name,hol=foto):
         L.remove(alt)
         for f in(R/'bilder').glob(alt['slug']+'*.jpg'):
             if re.fullmatch(re.escape(alt['slug'])+r'(-4x3|-1x1|-teilen)?\.jpg',f.name):f.unlink()
+        for x in('mp4','jpg'):(R/'videos'/f"{alt['slug']}.{x}").unlink(missing_ok=True)
         DB.write_text(json.dumps(d,ensure_ascii=False,indent=1));baue();return'Die Meldung ist zurückgezogen und in etwa einer Minute nicht mehr auf der Webseite.'
     m,im,art=lies(i,alt,L,hol);import motiv;motiv.speichere(m['slug'],R/'bilder',im,art)
     if alt:L[L.index(alt)]=m

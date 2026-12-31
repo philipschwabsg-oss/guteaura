@@ -30,7 +30,11 @@
     "Weihnachten Kinderwünsche"
    ],
    "teaser": "Der Aufruf lag noch nicht einmal in allen Briefkästen, da war der Baum schon leer. Und dann kamen die Rückfragen.",
-   "mehr": "Was die Leute wissen wollten"
+   "mehr": "Was die Leute wissen wollten",
+   "video": {
+    "titel": "In zweieinhalb Tagen leer gepflückt",
+    "sek": 34
+   }
   },
   {
    "id": "stibi",
@@ -53,7 +57,11 @@
     "Landesmuseum Zürich"
    ],
    "teaser": "In den 1930er-Jahren kamen etwa 5000 Leute im Jahr. Heute sind es rund vierzigmal so viele, und an Silvester wird es ganz still.",
-   "mehr": "Warum alle in die Bibliothek wollen"
+   "mehr": "Warum alle in die Bibliothek wollen",
+   "video": {
+    "titel": "Alte Bücher. Neuer Rekord?",
+    "sek": 34
+   }
   },
   {
    "id": "herz",
@@ -76,7 +84,11 @@
     "Jugendliche in Not Schweiz"
    ],
    "teaser": "Ein Pedalo, ein Pony mit pinker Mütze und eine Drehorgel: So kreativ hat die Schweiz vor Weihnachten für Jugendliche gesammelt.",
-   "mehr": "Wofür das Geld ist"
+   "mehr": "Wofür das Geld ist",
+   "video": {
+    "titel": "Pedalo, Pony und dann das",
+    "sek": 37
+   }
   },
   {
    "id": "inku",
@@ -99,7 +111,11 @@
     "Medical Open World"
    ],
    "teaser": "In Europa kostet so ein Gerät schnell 35'000 Euro. Ein Ingenieur aus Spanien fand einen viel günstigeren Weg.",
-   "mehr": "So funktioniert der Brutkasten"
+   "mehr": "So funktioniert der Brutkasten",
+   "video": {
+    "titel": "Brutkasten an der Autobatterie",
+    "sek": 41
+   }
   },
   {
    "id": "leucht",
@@ -124,7 +140,11 @@
    ],
    "teaser": "Rechen weglegen: Unter dem Laub könnten jetzt Glühwürmchen schlafen. In der Ostschweiz haben Freiwillige 2465 Tiere gezählt.",
    "mehr": "So hilfst du ihnen jetzt",
-   "geaendert": "2026-12-31T10:09:35+01:00"
+   "geaendert": "2026-12-31T10:09:35+01:00",
+   "video": {
+    "titel": "Hier könnte ein Glühwürmchen schlafen",
+    "sek": 38
+   }
   },
   {
    "id": "biber",
@@ -148,7 +168,11 @@
     "Moor Wiedervernässung"
    ],
    "teaser": "Über 100 Jahre lang war dieses Moor im Thurgau trockengelegt. Dann kam das Wasser zurück, und mit ihm ein fleissiger Helfer.",
-   "mehr": "Was der Biber verändert hat"
+   "mehr": "Was der Biber verändert hat",
+   "video": {
+    "titel": "Baut ohne Bewilligung",
+    "sek": 33
+   }
   },
   {
    "id": "joggen",
@@ -172,7 +196,11 @@
     "Freiwilligenarbeit Ostschweiz"
    ],
    "teaser": "Ein Band, zwei Menschen und viel Vertrauen: So kommen in St. Gallen auch Leute zum Laufen, die wenig oder nichts sehen.",
-   "mehr": "So läuft es sich zu zweit"
+   "mehr": "So läuft es sich zu zweit",
+   "video": {
+    "titel": "Joggen, ohne etwas zu sehen",
+    "sek": 31
+   }
   },
   {
    "id": "bruecke",
@@ -196,7 +224,11 @@
    "teaser": "60'000 Fahrzeuge am Tag, und für Wildtiere war hier Schluss. Jetzt haben sie ihre eigene Brücke. Einfach war der Bau nicht.",
    "mehr": "So kommen die Tiere hinüber",
    "stand": "Dezember 2026",
-   "bild": "held.svg"
+   "bild": "held.svg",
+   "video": {
+    "titel": "Eine Brücke ohne Autos",
+    "sek": 38
+   }
   },
   {
    "id": "ki",
@@ -220,7 +252,11 @@
    "teaser": "Atmen, essen, reden: Für den 20-Jährigen wurde das zur Qual. Dann operierte ihn ein Team in Nairobi elf Stunden lang.",
    "mehr": "Wie künstliche Intelligenz dabei half",
    "stand": "Dezember 2026",
-   "bild": "kiefer.svg"
+   "bild": "kiefer.svg",
+   "video": {
+    "titel": "Wieder essen und sprechen",
+    "sek": 35
+   }
   },
   {
    "id": "natur",
@@ -243,7 +279,11 @@
    "teaser": "Auf einer Insel im Great Barrier Reef schaffen es viel mehr junge Schildkröten ins Meer. Dahinter stecken Sand, Zäune und viel Geduld.",
    "mehr": "So hat das Projekt geholfen",
    "stand": "Dezember 2026",
-   "bild": "schildkroeten.svg"
+   "bild": "schildkroeten.svg",
+   "video": {
+    "titel": "Strandumbau für Schildkröten",
+    "sek": 35
+   }
   }
  ]
 }
